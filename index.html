@@ -314,6 +314,7 @@ h3{font-size:17px;font-weight:700}
 /* ---------- Trusted ---------- */
 .trusted-head{text-align:center;margin-bottom:36px}
 .trusted-head .eyebrow::after{content:"";width:18px;height:2px;background:var(--red)}
+.trusted-head .lead{margin:10px auto 0}
 .logos{display:flex;flex-direction:column;gap:16px;width:100%;padding-bottom:48px;border-bottom:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .logo-row{display:flex;gap:16px;width:max-content;animation:logo-scroll 40s linear infinite}
 .logo-row.reverse{animation-direction:reverse}
@@ -439,17 +440,17 @@ h3{font-size:17px;font-weight:700}
 .res-card:hover h3{color:var(--red)}
 
 /* ---------- Social gallery ---------- */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.post{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:var(--ink);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.post{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:var(--ink);color:#fff}
 .post .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s,filter .45s}
 .post::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.85) 100%);opacity:0;transition:opacity .4s}
 .post::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;z-index:3;background:linear-gradient(90deg,#d6249f,#fd5949 50%,#285aeb);transform:scaleX(0);transform-origin:left;transition:transform .45s}
-.post-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 22px 26px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .4s}
-.post-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.post-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 18px 20px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .4s}
+.post-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px}
 .post-meta b{display:block;font-size:14px;font-weight:700}
 .post-meta time{display:block;font-size:12px;color:#c9cbd0;margin-top:2px}
-.post-meta svg{width:24px;height:24px;flex:none;color:#fff}
-.post p{font-size:14.5px;line-height:1.5;color:#f1f1f3;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.post-meta svg{width:22px;height:22px;flex:none;color:#fff}
+.post p{font-size:14px;line-height:1.45;color:#f1f1f3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .post:hover .ph,.post:focus-visible .ph{transform:scale(1.06);filter:blur(4px) brightness(.8)}
 .post:hover::before,.post:focus-visible::before{opacity:1}
 .post:hover::after,.post:focus-visible::after{transform:scaleX(1)}
@@ -533,6 +534,7 @@ h3{font-size:17px;font-weight:700}
   .services-grid,.purpose-grid,.res-grid,.sector-grid,.four,.form-row,.footer-grid{grid-template-columns:1fr}
   .four > div,.four > div + div{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
   .logos{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:1fr}
   .hero-top .live{display:none}
 }
 </style>
@@ -838,6 +840,7 @@ h3{font-size:17px;font-weight:700}
     <div class="trusted-head">
       <span class="eyebrow">Trusted to protect</span>
       <h2>Partnerships built on peace of mind.</h2>
+      <p class="lead">From local businesses to community clubs, we earn trust through reliable service, clear communication, and officers who care.</p>
     </div>
   </div>
   <div class="logos">
@@ -1121,6 +1124,48 @@ h3{font-size:17px;font-weight:700}
         <div class="post-info">
           <div class="post-meta"><div><b>securemamba</b><time>30 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
           <p>Briefed, aligned and ready. Another deployment, same Mamba standard.</p>
+        </div>
+      </a>
+      <a href="#" class="post">
+        <div class="ph" style="background-image:url('images/social/post-1.jpg'),linear-gradient(160deg,#2b2c31,#0e0e10)"></div>
+        <div class="post-info">
+          <div class="post-meta"><div><b>securemamba</b><time>26 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
+          <p>Night shift, steady eyes. Our patrols keep sites secure long after the gates close.</p>
+        </div>
+      </a>
+      <a href="#" class="post">
+        <div class="ph" style="background-image:url('images/social/post-2.jpg'),linear-gradient(160deg,#3a0c0f,#0e0e10)"></div>
+        <div class="post-info">
+          <div class="post-meta"><div><b>securemamba</b><time>21 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
+          <p>On site with the crew. Good security starts with knowing the people you protect.</p>
+        </div>
+      </a>
+      <a href="#" class="post">
+        <div class="ph" style="background-image:url('images/social/post-3.jpg'),linear-gradient(160deg,#23262d,#0e0e10)"></div>
+        <div class="post-info">
+          <div class="post-meta"><div><b>securemamba</b><time>16 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
+          <p>From the control room to the front gate, our team stays connected on every shift.</p>
+        </div>
+      </a>
+      <a href="#" class="post">
+        <div class="ph" style="background-image:url('images/social/post-4.jpg'),linear-gradient(160deg,#3d3f45,#0e0e10)"></div>
+        <div class="post-info">
+          <div class="post-meta"><div><b>securemamba</b><time>11 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
+          <p>Uniformed. Prepared. Professional. That is the Mamba standard on every assignment.</p>
+        </div>
+      </a>
+      <a href="#" class="post">
+        <div class="ph" style="background-image:url('images/social/post-5.jpg'),linear-gradient(160deg,#4a0b0e,#0e0e10)"></div>
+        <div class="post-info">
+          <div class="post-meta"><div><b>securemamba</b><time>6 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
+          <p>Refresher training in progress. Sharpening the skills our officers rely on.</p>
+        </div>
+      </a>
+      <a href="#" class="post">
+        <div class="ph" style="background-image:url('images/social/post-6.jpg'),linear-gradient(160deg,#1c2433,#0e0e10)"></div>
+        <div class="post-info">
+          <div class="post-meta"><div><b>securemamba</b><time>1 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
+          <p>Another morning briefing, another team ready to serve the community.</p>
         </div>
       </a>
     </div>
