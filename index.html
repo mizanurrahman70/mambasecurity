@@ -184,11 +184,17 @@ h3{font-size:17px;font-weight:700}
 .svc-card{position:relative;display:block;aspect-ratio:43/25;overflow:hidden;background:#111;isolation:isolate}
 .svc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .svc-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 35%,rgba(0,0,0,.72) 100%);transition:background .3s}
-.svc-card h3{position:absolute;left:12px;right:12px;bottom:14px;z-index:1;text-align:center;color:#fff;font-size:clamp(17px,1.5vw,22px);font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.svc-body{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;text-align:center}
+.svc-card h3{color:#fff;font-size:clamp(16px,1.35vw,20px);font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .svc-card h3::after{content:"";display:block;width:0;height:2px;margin:8px auto 0;background:var(--red);transition:width .3s}
-.svc-card:hover img{transform:scale(1.06)}
-.svc-card:hover::after{background:linear-gradient(180deg,rgba(0,0,0,.15) 30%,rgba(0,0,0,.8) 100%)}
-.svc-card:hover h3::after{width:32px}
+.svc-desc{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s ease,opacity .3s ease}
+.svc-desc p{overflow:hidden;min-height:0;color:rgba(255,255,255,.88);font-size:13.5px;line-height:1.45;max-width:260px;margin:0 auto}
+.svc-card:hover img,.svc-card:focus-visible img{transform:scale(1.06)}
+.svc-card:hover::after,.svc-card:focus-visible::after{background:linear-gradient(180deg,rgba(0,0,0,.2) 15%,rgba(0,0,0,.85) 100%)}
+.svc-card:hover h3::after,.svc-card:focus-visible h3::after{width:32px}
+.svc-card:hover .svc-desc,.svc-card:focus-visible .svc-desc{grid-template-rows:1fr;opacity:1}
+.svc-card:hover .svc-desc p,.svc-card:focus-visible .svc-desc p{padding-top:8px}
+@media (hover:none){.svc-desc{grid-template-rows:1fr;opacity:1}.svc-desc p{padding-top:6px}.svc-card::after{background:linear-gradient(180deg,rgba(0,0,0,.1) 25%,rgba(0,0,0,.82) 100%)}}
 .svc-more{text-align:center;margin-top:36px}
 @media (max-width:1024px){.svc-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
 @media (max-width:520px){.svc-grid{grid-template-columns:1fr}}
@@ -543,14 +549,18 @@ h3{font-size:17px;font-weight:700}
   </div>
   <div class="svc-full">
     <div class="svc-grid">
-      <a href="#" class="svc-card"><img src="images/events.jpg" alt="" loading="lazy"><h3>Private Events</h3></a>
-      <a href="#" class="svc-card"><img src="images/patrol.jpg" alt="" loading="lazy"><h3>Uniformed Security</h3></a>
-      <a href="#" class="svc-card"><img src="images/social-4.jpg" alt="" loading="lazy"><h3>Executive Protection</h3></a>
-      <a href="#" class="svc-card"><img src="images/social-1.jpg" alt="" loading="lazy"><h3>Restaurants</h3></a>
-      <a href="#" class="svc-card"><img src="images/article-fire-watch.jpg" alt="" loading="lazy"><h3>Concierge Security</h3></a>
-      <a href="#" class="svc-card"><img src="images/hero.jpg" alt="" loading="lazy"><h3>Patrolling</h3></a>
-      <a href="#" class="svc-card"><img src="images/social-6.jpg" alt="" loading="lazy"><h3>Corporate Security</h3></a>
-      <a href="#" class="svc-card"><img src="images/emergency.jpg" alt="" loading="lazy"><h3>Emergency Response</h3></a>
+      <a href="#" class="svc-card"><img src="images/article-fire-watch.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Fire Watch</h3><div class="svc-desc"><p>Code-conscious patrols for hot work and system impairments.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/hero.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Construction Site Security</h3><div class="svc-desc"><p>Protect your people, equipment and progress.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/patrol.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Mobile Patrol</h3><div class="svc-desc"><p>Marked patrols, checks and responsive coverage.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/social-1.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Retail &amp; Loss Prevention</h3><div class="svc-desc"><p>A safer environment for shoppers and staff.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/social-4.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Executive Protection</h3><div class="svc-desc"><p>Discreet personal protection and secure transport.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/social-2.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Concierge Security</h3><div class="svc-desc"><p>A welcoming presence. Controlled building access.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/social-3.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Strata &amp; Residential</h3><div class="svc-desc"><p>Everyday peace of mind, right at home.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/case-clinton.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Industrial &amp; Warehouse</h3><div class="svc-desc"><p>Gatehouse, yard and after-hours protection.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/emergency.jpg" alt="" loading="lazy"><div class="svc-body"><h3>CCTV &amp; Alarm Response</h3><div class="svc-desc"><p>Monitor, verify and respond to incidents.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/events.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Access &amp; Gate Control</h3><div class="svc-desc"><p>Keep the right people moving safely.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/article-wildfire.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Asset Protection</h3><div class="svc-desc"><p>Safeguard valuable equipment and infrastructure.</p></div></div></a>
+      <a href="#" class="svc-card"><img src="images/social-6.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Corporate Security</h3><div class="svc-desc"><p>Professional protection for your workplace.</p></div></div></a>
     </div>
   </div>
   <div class="wrap">
