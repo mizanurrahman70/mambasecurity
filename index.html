@@ -42,7 +42,9 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
 h3{font-size:17px;font-weight:700}
 .lead{color:var(--muted);margin-top:10px;max-width:560px}
 .section{padding:88px 0}
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.section-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:44px}
+.section-head .lead{margin-left:auto;margin-right:auto}
+.section-head .eyebrow::after{content:"";width:18px;height:2px;background:var(--red)}
 .link-arrow{font-size:13px;font-weight:600;color:var(--red);display:inline-flex;gap:6px;align-items:center}
 .link-arrow:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;font-size:14px;font-weight:600;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
@@ -176,10 +178,9 @@ h3{font-size:17px;font-weight:700}
 .p-card-body p{color:var(--muted);margin:8px 0 16px;font-size:14px}
 
 /* ---------- Services ---------- */
-.section-head.center{flex-direction:column;align-items:center;text-align:center;gap:0}
-.section-head.center .lead{margin-left:auto;margin-right:auto}
-.section-head.center .eyebrow::after{content:"";width:18px;height:2px;background:var(--red)}
-.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px}
+.section-head.center{gap:0}
+.svc-full{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .svc-card{position:relative;display:block;aspect-ratio:43/25;overflow:hidden;background:#111;isolation:isolate}
 .svc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .svc-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 35%,rgba(0,0,0,.72) 100%);transition:background .3s}
@@ -214,7 +215,7 @@ h3{font-size:17px;font-weight:700}
 .case-stats{display:flex;gap:48px;margin:30px 0 34px}
 .case-stats b{display:block;color:#fff;font-size:40px;font-weight:800;line-height:1}
 .case-stats span{font-size:11px;letter-spacing:.12em;font-weight:600;color:#8d9097}
-.case-img{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%),url("images/case-clinton.jpg") center/cover,radial-gradient(circle at 60% 45%,#5a0c0f 0%,#1a0507 45%,#0b0b0c 75%)}
+.case-img{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%),url("images/community-team.jpg") center 35%/cover,radial-gradient(circle at 60% 45%,#5a0c0f 0%,#1a0507 45%,#0b0b0c 75%)}
 .case-img .caption{position:absolute;left:28px;bottom:24px;font-size:11px;letter-spacing:.14em;font-weight:600;color:#fff}
 
 /* ---------- Why / How ---------- */
@@ -229,7 +230,7 @@ h3{font-size:17px;font-weight:700}
 /* ---------- Trusted ---------- */
 .trusted-head{text-align:center;margin-bottom:36px}
 .trusted-head .eyebrow::after{content:"";width:18px;height:2px;background:var(--red)}
-.logos{display:flex;flex-direction:column;gap:16px;padding-bottom:48px;border-bottom:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logos{display:flex;flex-direction:column;gap:16px;width:100%;padding-bottom:48px;border-bottom:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .logo-row{display:flex;gap:16px;width:max-content;animation:logo-scroll 40s linear infinite}
 .logo-row.reverse{animation-direction:reverse}
 .logos:hover .logo-row{animation-play-state:paused}
@@ -539,6 +540,8 @@ h3{font-size:17px;font-weight:700}
       <h2>Every angle covered.</h2>
       <p class="lead">Tailored security solutions. One reliable partner.</p>
     </div>
+  </div>
+  <div class="svc-full">
     <div class="svc-grid">
       <a href="#" class="svc-card"><img src="images/events.jpg" alt="" loading="lazy"><h3>Private Events</h3></a>
       <a href="#" class="svc-card"><img src="images/patrol.jpg" alt="" loading="lazy"><h3>Uniformed Security</h3></a>
@@ -549,6 +552,8 @@ h3{font-size:17px;font-weight:700}
       <a href="#" class="svc-card"><img src="images/social-6.jpg" alt="" loading="lazy"><h3>Corporate Security</h3></a>
       <a href="#" class="svc-card"><img src="images/emergency.jpg" alt="" loading="lazy"><h3>Emergency Response</h3></a>
     </div>
+  </div>
+  <div class="wrap">
     <div class="svc-more"><a href="#" class="link-arrow">View all services ↗</a></div>
   </div>
 </section>
@@ -627,7 +632,8 @@ h3{font-size:17px;font-weight:700}
       <span class="eyebrow">Trusted to protect</span>
       <h2>Partnerships built on peace of mind.</h2>
     </div>
-    <div class="logos">
+  </div>
+  <div class="logos">
       <div class="logo-row">
         <div class="logo-card"><img src="images/clients/redstar.png" alt="Redstar Transport" loading="lazy"></div>
         <div class="logo-card"><img src="images/clients/bollywood-bang.png" alt="Bollywood Bang" loading="lazy"></div>
@@ -656,7 +662,8 @@ h3{font-size:17px;font-weight:700}
         <div class="logo-card"><img src="images/clients/bollywood-bang.png" alt="Bollywood Bang" loading="lazy"></div>
         <div class="logo-card"><img src="images/clients/phantom-creek.png" alt="Phantom Creek Estates" loading="lazy"></div>
       </div>
-    </div>
+  </div>
+  <div class="wrap">
     <div class="testimonial">
       <div class="quote-mark">“</div>
       <div>
