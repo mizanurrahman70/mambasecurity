@@ -270,6 +270,27 @@ h3{font-size:17px;font-weight:700}
 .four .n{display:block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:28px}
 .four p{color:var(--muted);font-size:14px;margin-top:8px}
 .how .four{border-top-color:var(--red)}
+/* Why Mamba: centered head, photo flanked by points */
+.why-layout{display:grid;grid-template-columns:1fr minmax(300px,440px) 1fr;gap:56px;align-items:center}
+.why-col{display:flex;flex-direction:column;gap:44px}
+.why-item{display:flex;gap:16px;align-items:flex-start}
+.why-col-r{align-self:start;padding-top:72px}
+.why-mark{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--radius);background:var(--red);color:#fff;margin-top:-2px}
+.why-item p{color:var(--muted);font-size:14px;margin-top:6px;max-width:340px}
+.why-photo{position:relative;margin:12px;justify-self:center;width:calc(100% - 24px)}
+.why-photo img{width:100%;aspect-ratio:32/45;object-fit:cover;object-position:center;border-radius:var(--radius);outline:2px solid var(--red);outline-offset:10px}
+.why-photo figcaption{position:absolute;left:16px;bottom:16px;background:var(--ink);padding:12px 16px;border-radius:var(--radius)}
+.why-photo figcaption span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a3a6ad}
+.why-cta{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:64px}
+@media (max-width:1024px){
+  .why-layout{grid-template-columns:1fr 1fr;gap:40px 48px}
+  .why-photo{grid-column:1/-1;grid-row:1;max-width:380px;margin:12px auto 36px}
+  .why-col-r{padding-top:0}
+}
+@media (max-width:640px){
+  .why-layout{grid-template-columns:1fr}
+  .why-col{gap:28px}
+}
 .how .four h3{font-size:22px}
 
 /* ---------- Trusted ---------- */
@@ -285,14 +306,27 @@ h3{font-size:17px;font-weight:700}
 @keyframes logo-scroll{to{transform:translateX(calc(-50% - 8px))}}
 @media (max-width:640px){.logo-card{width:150px;height:84px;padding:14px 18px}.logo-card img{max-height:50px}}
 @media (prefers-reduced-motion:reduce){.logo-row{animation:none}}
-.testimonial{display:grid;grid-template-columns:60px 1fr auto;gap:24px;padding-top:44px;align-items:start}
-.quote-mark{font-size:72px;line-height:.8;color:var(--red);font-weight:800}
-.testimonial blockquote{font-size:clamp(18px,2vw,23px);font-weight:500;color:var(--ink);line-height:1.45;max-width:820px}
-.testimonial cite{display:block;margin-top:18px;font-style:normal;font-weight:700;color:var(--ink);font-size:14px}
-.testimonial cite span{display:block;font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:2px}
-.arrows{display:flex;gap:8px}
-.arrows button{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:var(--radius);cursor:pointer;font-size:16px}
-.arrows button:hover{border-color:var(--ink)}
+/* ---------- Reviews ---------- */
+.reviews-head{padding-top:72px}
+.reviews{display:flex;flex-direction:column;gap:16px;overflow:hidden;padding:4px 0 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.review-row{display:flex;gap:16px;width:max-content;animation:review-scroll 55s linear infinite}
+.review-row.reverse{animation-direction:reverse}
+.reviews:hover .review-row,.reviews:focus-within .review-row{animation-play-state:paused}
+.review-card{flex:0 0 auto;width:300px;display:flex;flex-direction:column;padding:20px 20px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.review-card:hover{border-color:#cfd1d6;box-shadow:0 10px 26px rgba(17,18,20,.07)}
+.review-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.stars{color:#f5a623;font-size:13px;letter-spacing:2px}
+.review-q{font-size:34px;line-height:.6;color:var(--red);font-weight:800;height:16px}
+.review-card blockquote{flex:1;font-size:13.5px;color:var(--text);line-height:1.6}
+.review-by{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.avatar{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg-soft);border:1px solid var(--line);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.review-by cite{font-style:normal;font-weight:700;color:var(--ink);font-size:13.5px;display:block}
+.review-by small{display:flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.1em;font-weight:600;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.review-by small svg{width:12px;height:12px;color:#1f9d55}
+@keyframes review-scroll{to{transform:translateX(calc(-50% - 8px))}}
+@media (max-width:640px){.review-card{width:260px;padding:18px}.reviews-head{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){.review-row{animation:none}.reviews{overflow-x:auto}}
 
 /* ---------- Contact ---------- */
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
@@ -332,8 +366,8 @@ h3{font-size:17px;font-weight:700}
 .res-card:hover h3{color:var(--red)}
 
 /* ---------- Social gallery ---------- */
-.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.gallery a{aspect-ratio:1;border-radius:var(--radius);overflow:hidden}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery a{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden}
 .gallery .ph{width:100%;height:100%;transition:transform .4s}
 .gallery a:hover .ph{transform:scale(1.05)}
 
@@ -386,7 +420,7 @@ h3{font-size:17px;font-weight:700}
   .case-text{padding:72px 24px}
   .case-img{min-height:360px}
   .contact-grid,.faq-grid{grid-template-columns:1fr;gap:40px}
-  .gallery{grid-template-columns:repeat(3,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
   .footer-grid{grid-template-columns:1fr 1fr}
   .areas-grid{grid-template-columns:1fr}
   .area ul{grid-template-columns:repeat(4,1fr)}
@@ -411,7 +445,6 @@ h3{font-size:17px;font-weight:700}
   .services-grid,.purpose-grid,.res-grid,.sector-grid,.four,.form-row,.footer-grid{grid-template-columns:1fr}
   .four > div,.four > div + div{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
   .logos{grid-template-columns:repeat(2,1fr)}
-  .testimonial{grid-template-columns:1fr}
   .area ul{grid-template-columns:repeat(2,1fr)}
   .hero-top .live{display:none}
 }
@@ -659,16 +692,28 @@ h3{font-size:17px;font-weight:700}
 </section>
 
 <!-- Why Mamba -->
-<section class="section">
+<section class="section why" id="why">
   <div class="wrap">
-    <span class="eyebrow">Why Mamba</span>
-    <h2 style="margin-bottom:40px">Protection you can count on.</h2>
-    <div class="four">
-      <div><span class="n">01</span><h3>Licensed professionals</h3><p>BC licensed officers with the training and accountability your site deserves.</p></div>
-      <div><span class="n">02</span><h3>Rapid deployment</h3><p>70+ active officers and 150+ on standby, supported by a 12+ vehicle fleet.</p></div>
-      <div><span class="n">03</span><h3>Built around you</h3><p>Site specific plans shaped by your risks, operations and priorities.</p></div>
-      <div><span class="n">04</span><h3>Here, day and night</h3><p>24/7 service and an emergency line when you need a real response.</p></div>
+    <div class="section-head center">
+      <span class="eyebrow">Why Mamba</span>
+      <h2>Why the Lower Mainland trusts Mamba.</h2>
+      <p class="lead">Choosing a security partner is a matter of trust. We are a licensed, bonded and insured agency with deep roots in the Abbotsford community.</p>
     </div>
+    <div class="why-layout">
+      <ul class="why-col why-col-l">
+        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Local expertise</h3><p>We know the Fraser Valley, from crime trends in Surrey to the logistical needs of Chilliwack.</p></div></li>
+        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>One contact, every trade</h3><p>One point of contact for security guards, fire watch and network infrastructure (fiber and cabling).</p></div></li>
+      </ul>
+      <figure class="why-photo">
+        <img src="images/community-team.jpg" alt="Mamba Security officers on site" loading="lazy">
+        <figcaption><span>Licensed / Bonded / Insured</span></figcaption>
+      </figure>
+      <ul class="why-col why-col-r">
+        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Rapid deployment</h3><p>Patrol units based across the Fraser Valley, not dispatched from far away, so help arrives sooner.</p></div></li>
+        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Certified professionals</h3><p>Every officer completes rigorous training and background checks to meet our Elite Standard.</p></div></li>
+      </ul>
+    </div>
+    <div class="why-cta"><a href="#quote" class="btn btn-red">Get a free quote ↗</a><a href="tel:6723379111" class="link-arrow">Or call 672-337-9111 ↗</a></div>
   </div>
 </section>
 
@@ -725,13 +770,76 @@ h3{font-size:17px;font-weight:700}
       </div>
   </div>
   <div class="wrap">
-    <div class="testimonial">
-      <div class="quote-mark">“</div>
-      <div>
+    <div class="section-head reviews-head">
+      <span class="eyebrow">Client reviews</span>
+      <h2>What people say about our team.</h2>
+      <p class="lead">From large public events to private businesses, here’s how clients and attendees describe working with Mamba Security.</p>
+    </div>
+  </div>
+  <div class="reviews">
+    <div class="review-row">
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>I wasn’t at the event in person, but after watching hours of protest footage, I can say the security team handled everything professionally and kept the environment safe. Well done.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/gurvir.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Gurvir Johal</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>Highly recommend Mamba Security. I witnessed how they managed a massive protest crowd with complete professionalism. They kept the event peaceful and ensured everyone’s safety.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/jaspal.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Jaspal Sandhu</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
         <blockquote>It was a great experience with Mamba Security. Their guards made sure people were safe at every step. Fully trained, fully professional.</blockquote>
-        <cite>Manjit Kaur<span>CLIENT FEEDBACK</span></cite>
-      </div>
-      <div class="arrows"><button aria-label="Previous">←</button><button aria-label="Next">→</button></div>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/manjit.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Manjit Kaur</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>Excellent work by this company. Their team controlled the crowd extremely well, especially when a few aggressive counter-protestors tried to create trouble.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/rhonda.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Rhonda Dueck</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>Mamba Security is the most organized and skilled security company in BC. They protected my business perfectly and created the ideal security plan for our event.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/jasdeep.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Jasdeep Brar</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>Mamba Security is a first-class security service. I’ve seen them handle multiple events with professionalism and confidence. Highly recommended.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/navkash.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Navkash Gill</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+    </div>
+    <div class="review-row reverse">
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>Excellent work by this company. Their team controlled the crowd extremely well, especially when a few aggressive counter-protestors tried to create trouble.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/rhonda.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Rhonda Dueck</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>Mamba Security is a first-class security service. I’ve seen them handle multiple events with professionalism and confidence. Highly recommended.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/navkash.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Navkash Gill</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>I wasn’t at the event in person, but after watching hours of protest footage, I can say the security team handled everything professionally and kept the environment safe. Well done.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/gurvir.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Gurvir Johal</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>Mamba Security is the most organized and skilled security company in BC. They protected my business perfectly and created the ideal security plan for our event.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/jasdeep.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Jasdeep Brar</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>Highly recommend Mamba Security. I witnessed how they managed a massive protest crowd with complete professionalism. They kept the event peaceful and ensured everyone’s safety.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/jaspal.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Jaspal Sandhu</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
+      <article class="review-card">
+        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
+        <blockquote>It was a great experience with Mamba Security. Their guards made sure people were safe at every step. Fully trained, fully professional.</blockquote>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/manjit.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Manjit Kaur</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+      </article>
     </div>
   </div>
 </section>
@@ -1026,6 +1134,15 @@ h3{font-size:17px;font-weight:700}
 
   // Client logo marquee: duplicate each row for a seamless loop
   document.querySelectorAll('.logo-row').forEach(row => {
+    [...row.children].forEach(card => {
+      const copy = card.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      row.appendChild(copy);
+    });
+  });
+
+  // Review marquee: duplicate the cards for a seamless loop
+  document.querySelectorAll('.review-row').forEach(row => {
     [...row.children].forEach(card => {
       const copy = card.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
