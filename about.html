@@ -282,6 +282,7 @@ h3{font-size:17px;font-weight:700}
 .why-photo figcaption span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a3a6ad}
 .why-cta{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:64px}
 @media (max-width:1024px){
+  .zz-row{gap:48px}
   .why-layout{grid-template-columns:1fr 1fr;gap:40px 48px}
   .why-photo{grid-column:1/-1;grid-row:1;max-width:380px;margin:12px auto 36px}
   .why-col-r{padding-top:0}
@@ -569,29 +570,36 @@ h3{font-size:17px;font-weight:700}
 .ab-why-list li:hover h3{color:var(--red)}
 .ab-why-list p{color:var(--muted);font-size:15px}
 /* how we work: alternating photo + text */
-.zz-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;padding:56px 0;border-top:1px solid #2a2b30}
-.zz-row:first-of-type{border-top:0;padding-top:16px}
+.zz-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center;padding:64px 0}
+.zz-flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.zz-row:first-of-type{padding-top:16px}
 .zz-row:last-child{padding-bottom:0}
 .zz-flip .zz-photo{order:2}
-.zz-photo{position:relative}
+.zz-photo{position:relative;width:100%;max-width:440px;justify-self:center}
 .zz-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%;border-radius:var(--radius)}
-.zz-photo::before{content:"";position:absolute;left:0;top:0;width:56px;height:3px;background:var(--red);z-index:1}
-.zz-flip .zz-photo::before{left:auto;right:0}
-.zz-photo figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#c9cbd0;font-size:12px;padding:8px 14px;border-top-right-radius:var(--radius)}
+.zz-photo.is-tall img{aspect-ratio:4/5;object-position:center 30%}
+.zz-photo::before{content:"";position:absolute;left:0;top:0;width:56px;height:3px;background:var(--red);z-index:1;border-top-left-radius:var(--radius)}
+.zz-flip .zz-photo::before{left:auto;right:0;border-radius:0 var(--radius) 0 0}
+.zz-photo figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#c9cbd0;font-size:12px;padding:8px 14px;border-radius:0 var(--radius) 0 var(--radius)}
+.zz-flip .zz-photo figcaption{left:auto;right:0;border-radius:var(--radius) 0 var(--radius) 0}
 .zz-n{display:block;font-family:"Barlow Condensed","Inter",sans-serif;font-size:15px;font-weight:600;letter-spacing:.12em;color:#ff5a5f;margin-bottom:14px}
-.zz-n i{font-style:normal;color:#8d9097;text-transform:uppercase}
-.zz-text h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
+.zz-n span{font-style:normal;color:#8d9097;text-transform:uppercase}
+.zz-text h3{font-size:clamp(21px,1.9vw,26px);line-height:1.2}
 .zz-text > p{margin-top:16px;color:#a3a6ad;max-width:520px}
-.zz-tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
-.zz-tags li{padding:7px 12px;border:1px solid #2a2b30;border-radius:var(--radius);font-size:13px;color:#fff}
 .zz-list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:20px 0 24px;max-width:520px}
-.zz-list li{position:relative;padding:10px 0 10px 16px;border-bottom:1px solid #2a2b30;font-size:14px;color:#fff}
-.zz-list li::before{content:"";position:absolute;left:0;top:19px;width:6px;height:2px;background:var(--red)}
+.zz-list li{position:relative;padding:8px 0 8px 16px;font-size:14px;line-height:1.5;color:#fff}
+.zz-list li::before{content:"";position:absolute;left:0;top:calc(8px + .7em);width:6px;height:2px;background:var(--red)}
 .zz-values{margin-top:24px;max-width:540px}
 .zz-values div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:14px 0;border-top:1px solid #2a2b30}
 .zz-values dt{font-family:"Barlow Condensed","Inter",sans-serif;font-size:22px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;line-height:1.1}
 .zz-values dd{font-size:14px;color:#a3a6ad}
 .ab-zz .link-arrow{color:#ff5a5f}
+.ab-zz .ab-mini{color:#ff5a5f;margin-top:22px}
+.ab-zz .ab-env{margin-top:10px}
+.ab-zz .ab-env + .link-arrow{margin-top:26px}
+.dark .ab-env li{border-color:#2a2b30;color:#fff}
+.ab-env em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.1em;color:#ff5a5f;margin-left:4px}
+.dark .eyebrow{color:#ff5a5f}
 /* leadership: command structure */
 .cmd-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:end;margin-bottom:56px}
 .cmd-head h2{font-size:clamp(32px,4vw,48px)}
@@ -659,8 +667,10 @@ h3{font-size:17px;font-weight:700}
 }
 @media (max-width:860px){
   .cmd-front,.cmd-roster{grid-template-columns:1fr}
-  .zz-row{grid-template-columns:1fr;gap:28px;padding:44px 0}
+  .zz-row,.zz-flip{grid-template-columns:1fr;gap:28px;padding:44px 0}
   .zz-flip .zz-photo{order:0}
+  .zz-photo{max-width:480px;justify-self:start}
+  .zz-flip .zz-photo figcaption{left:0;right:auto;border-radius:0 var(--radius) 0 var(--radius)}
   .zz-flip .zz-photo::before{left:0;right:auto}
   .cmd-chief + .cmd-chief{border-left:0;border-top:1px solid #2a2b30}
 }
@@ -763,7 +773,7 @@ h3{font-size:17px;font-weight:700}
         <li><a href="#">Event Security</a></li>
         <li><a href="index.html#areas">Areas We Serve</a></li>
         <li><a href="about.html" aria-current="page">About</a></li>
-        <li><a href="index.html#quote">Contact</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="header-cta">
@@ -870,16 +880,21 @@ h3{font-size:17px;font-weight:700}
     </div>
 
     <article class="zz-row">
-      <figure class="zz-photo">
+      <figure class="zz-photo is-tall">
         <img src="images/emergency.jpg" alt="Mamba Security officer in high-visibility uniform standing guard outside a residence" loading="lazy">
-        <figcaption>Mamba officer on site</figcaption>
+        <figcaption>Mamba officer in hi-vis</figcaption>
       </figure>
       <div class="zz-text">
-        <span class="zz-n">01 <i>/ Coverage</i></span>
+        <span class="zz-n">01 <span>/ Coverage</span></span>
         <h3>Excellence in protection across the Lower Mainland.</h3>
         <p>We’re headquartered at 2722 Allwood St in Abbotsford and serve the Fraser Valley and Metro Vancouver every day, with emergency deployments into the Interior and Northern BC when the call comes.</p>
-        <ul class="zz-tags">
-          <li>Abbotsford</li><li>Chilliwack</li><li>Langley</li><li>Surrey</li><li>Vancouver</li><li>Kelowna</li><li>Kamloops</li><li>Prince George</li>
+        <h4 class="ab-mini">Every day</h4>
+        <ul class="ab-env">
+          <li>Abbotsford <em>HQ</em></li><li>Chilliwack</li><li>Langley</li><li>Surrey</li><li>Vancouver</li>
+        </ul>
+        <h4 class="ab-mini">Emergency deployments</h4>
+        <ul class="ab-env">
+          <li>Kelowna</li><li>Kamloops</li><li>Prince George</li>
         </ul>
         <a href="index.html#areas" class="link-arrow">See all areas we serve ↗</a>
       </div>
@@ -891,7 +906,7 @@ h3{font-size:17px;font-weight:700}
         <figcaption>Event security, stage side</figcaption>
       </figure>
       <div class="zz-text">
-        <span class="zz-n">02 <i>/ Industries</i></span>
+        <span class="zz-n">02 <span>/ Industries</span></span>
         <h3>Serving diverse industries with specialized skills.</h3>
         <p>From municipal buildings to festival stages, our officers are briefed on each site’s risks before the first shift. For large events we keep 150+ officers on standby.</p>
         <ul class="zz-list">
@@ -907,12 +922,12 @@ h3{font-size:17px;font-weight:700}
     </article>
 
     <article class="zz-row">
-      <figure class="zz-photo">
+      <figure class="zz-photo is-tall">
         <img src="images/case-clinton.jpg" alt="Four Mamba Security officers in tactical vests standing together outside a building" loading="lazy">
-        <figcaption>Mamba officers before deployment</figcaption>
+        <figcaption>Mamba field team</figcaption>
       </figure>
       <div class="zz-text">
-        <span class="zz-n">03 <i>/ Values</i></span>
+        <span class="zz-n">03 <span>/ Values</span></span>
         <h3>Our core values.</h3>
         <p>Three standards guide every shift, whether it’s a single storefront or a multi-checkpoint emergency deployment.</p>
         <dl class="zz-values">
@@ -1095,7 +1110,7 @@ h3{font-size:17px;font-weight:700}
         <li><a href="#">Licences &amp; insurance</a></li>
         <li><a href="#">Careers</a></li>
         <li><a href="index.html#resources">Resources</a></li>
-        <li><a href="index.html#quote">Contact us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
       </ul>
     </div>
   </div>
