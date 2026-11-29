@@ -74,3 +74,10 @@ _Last checked against code: 2026-11-29_
 - Logo marquee and review marquee on index.html (rule 38); the user asked for both
 - Centered section heads on most sections (rule 4)
 - FAQ + CTA band at the bottom of index (rule 15)
+
+## Image folders (images/)
+One folder per section; a photo used by two sections is copied into both, so each can be swapped for a sharper one on its own. Keep file names the same when replacing.
+- Home: hero/, purpose/, services/, sectors/, case-study/, why-mamba/, how-it-works/, resources/, social/, clients/, reviews/
+- About: about/ (hero-team, who-we-are, how-we-work-*), team/
+- Contact: contact/
+- Shared: brand/ (logo.png, logo-transparent.png)
