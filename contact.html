@@ -88,29 +88,26 @@ h3{font-size:17px;font-weight:700}
 .header-tag{font-size:11px;letter-spacing:.14em;font-weight:600;color:#9a9da4;text-transform:uppercase}
 .header-cta{display:flex;gap:10px}
 .header-cta .btn{padding:10px 16px;font-size:13px}
+.call-ico{width:15px;height:15px;flex:none}
 .nav ul{display:flex;gap:4px;align-items:center;justify-content:center}
 .nav a{display:inline-flex;align-items:center;gap:4px;color:#d7d9dd;font-size:13.5px;font-weight:500;padding:8px 12px;border-radius:var(--radius)}
 .nav a:hover{color:#fff;background:#202126}
 .nav .chev{width:10px;height:10px;opacity:.7}
 /* Services dropdown */
 .has-dd{position:static}
-.dd-panel{position:absolute;left:0;right:0;top:100%;background:var(--ink-2);border-top:1px solid #2a2b30;border-bottom:3px solid var(--red);box-shadow:0 24px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:60}
+.dd-panel{position:absolute;left:0;right:0;top:100%;max-width:var(--wrap);margin:0 auto;background:#fff;border-top:1px solid var(--line);border-bottom:3px solid var(--red);box-shadow:0 18px 34px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:60}
 .has-dd:hover .dd-panel,.has-dd:focus-within .dd-panel,.has-dd.open .dd-panel{opacity:1;visibility:visible;transform:none}
 .has-dd:hover .chev,.has-dd.open .chev{transform:rotate(180deg)}
 .chev{width:10px;height:10px;transition:transform .2s}
-.dd-head{display:flex;justify-content:space-between;align-items:center;padding:22px 0 14px;font-size:11px;letter-spacing:.14em;font-weight:700;color:#8d9097;text-transform:uppercase}
-.dd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 24px;padding-bottom:26px}
-.nav .dd-grid a{display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--radius);color:#fff;font-size:14px}
-.nav .dd-grid a:hover{background:#26272b}
-.dd-grid .ico{width:38px;height:38px;background:rgba(215,20,26,.15)}
-.dd-grid a:hover .ico{background:var(--red);color:#fff}
+.dd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 24px;padding:18px 0 22px}
+.nav .dd-grid a{display:block;padding:10px 12px;border-radius:var(--radius);color:var(--ink);font-size:14px}
+.nav .dd-grid a:hover{background:var(--bg-soft);color:var(--ink)}
 .dd-grid b{display:block;font-weight:600;font-size:14px}
-.dd-grid small{display:block;font-size:12px;color:#8d9097;font-weight:400;margin-top:1px}
+.dd-grid small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
 @media (max-width:860px){
-  .dd-panel{position:static;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:transparent}
+  .dd-panel{position:static;display:none;max-width:none;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-radius:var(--radius);background:#fff;padding:8px 12px 12px;margin:6px auto 0}
   .has-dd.open .dd-panel{display:block}
-  .dd-head{display:none}
-  .dd-grid{grid-template-columns:1fr;padding:0 0 8px 8px}
+  .dd-grid{grid-template-columns:1fr;padding:0}
 }
 .menu-toggle{display:none;background:none;border:1px solid #3a3b40;color:#fff;padding:8px 10px;border-radius:var(--radius);cursor:pointer}
 
@@ -260,7 +257,7 @@ h3{font-size:17px;font-weight:700}
 .case-stats{display:flex;gap:48px;margin:30px 0 34px}
 .case-stats b{display:block;color:#fff;font-size:40px;font-weight:800;line-height:1}
 .case-stats span{font-size:11px;letter-spacing:.12em;font-weight:600;color:#8d9097}
-.case-img{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%),url("images/case-study/community-team.jpg") center 35%/cover,radial-gradient(circle at 60% 45%,#5a0c0f 0%,#1a0507 45%,#0b0b0c 75%)}
+.case-img{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%),url("images/case-study/community-team.png") center 35%/cover,radial-gradient(circle at 60% 45%,#5a0c0f 0%,#1a0507 45%,#0b0b0c 75%)}
 .case-img .caption{position:absolute;left:28px;bottom:24px;font-size:11px;letter-spacing:.14em;font-weight:600;color:#fff}
 
 /* ---------- Why / How ---------- */
@@ -294,8 +291,8 @@ h3{font-size:17px;font-weight:700}
 /* How it works: expanding photo panels */
 .flow{display:flex;gap:12px;height:440px}
 .flow-step{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:var(--radius);background:var(--ink);color:#fff;cursor:pointer;outline:none;transition:flex-grow .55s cubic-bezier(.6,0,.2,1)}
-.flow-step::before{content:"";position:absolute;inset:0;background:var(--img) var(--pos)/cover;filter:grayscale(1);opacity:.35;transform:scale(1.04);transition:opacity .5s,filter .5s,transform .8s}
-.flow-step::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,18,20,.15) 0%,rgba(17,18,20,.92) 85%)}
+.flow-step::before{content:"";position:absolute;inset:0;background:var(--img) var(--pos)/cover;opacity:.7;transform:scale(1.04);transition:opacity .5s,transform .8s}
+.flow-step::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.72) 100%)}
 .flow-step > *{position:relative;z-index:1}
 .flow-label{position:absolute;left:24px;bottom:28px;font-family:"Barlow Condensed","Inter",sans-serif;font-weight:600;font-size:22px;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);transition:opacity .3s}
 .flow-body{position:absolute;left:28px;right:28px;bottom:28px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .45s;pointer-events:none}
@@ -304,13 +301,13 @@ h3{font-size:17px;font-weight:700}
 .flow-body p{color:#c9cbd0;font-size:15px;margin-top:8px;max-width:340px}
 /* open state: first panel by default, or whichever is hovered / focused */
 .flow-step:hover,.flow-step:focus,.flow:not(:hover):not(:focus-within) .flow-step:first-child{flex-grow:3.2}
-.flow-step:hover::before,.flow-step:focus::before,.flow:not(:hover):not(:focus-within) .flow-step:first-child::before{opacity:.85;filter:grayscale(0);transform:scale(1)}
+.flow-step:hover::before,.flow-step:focus::before,.flow:not(:hover):not(:focus-within) .flow-step:first-child::before{opacity:1;transform:scale(1)}
 .flow-step:hover .flow-body,.flow-step:focus .flow-body,.flow:not(:hover):not(:focus-within) .flow-step:first-child .flow-body{opacity:1;transform:none;transition-delay:.15s}
 .flow-step:focus-visible{box-shadow:0 0 0 3px var(--red)}
 @media (max-width:860px),(hover:none){
   .flow{flex-direction:column;height:auto}
   .flow-step{min-height:220px;cursor:default}
-  .flow-step::before{opacity:.75;filter:none}
+  .flow-step::before{opacity:1;transform:none}
     .flow-label{display:none}
   .flow-body{opacity:1;transform:none}
 }
@@ -585,6 +582,7 @@ h3{font-size:17px;font-weight:700}
     <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h3l1.5 4-2 1.4a13 13 0 0 0 6.5 6.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></symbol>
     <symbol id="logo-mark" viewBox="0 0 40 40"><path d="M20 2l16 6v11c0 9.5-6.7 16.4-16 19C10.7 35.4 4 28.5 4 19V8l16-6z" fill="#d7141a"/><path d="M11 28V13l9 8 9-8v15h-4v-7l-5 4.5-5-4.5v7z" fill="#fff"/></symbol>
   </defs>
 </svg>
@@ -617,20 +615,19 @@ h3{font-size:17px;font-weight:700}
           <a href="index.html#services" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Services <svg class="chev"><use href="#i-chev"/></svg></a>
           <div class="dd-panel">
             <div class="wrap">
-              <div class="dd-head"><span>All services</span><a href="index.html#services" class="link-arrow">View all services ↗</a></div>
               <div class="dd-grid">
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-flame"/></svg></span><span><b>Fire watch</b><small>Hot work &amp; system impairments</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-helmet"/></svg></span><span><b>Construction site security</b><small>Protect people, equipment, progress</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-car"/></svg></span><span><b>Mobile patrol</b><small>Marked patrols &amp; responsive checks</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-bag"/></svg></span><span><b>Retail &amp; loss prevention</b><small>Safer for shoppers and staff</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-user"/></svg></span><span><b>Executive protection</b><small>Discreet protection &amp; transport</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-bell"/></svg></span><span><b>Concierge security</b><small>Welcoming presence, controlled access</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-home"/></svg></span><span><b>Strata &amp; residential</b><small>Everyday peace of mind</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-factory"/></svg></span><span><b>Industrial &amp; warehouse</b><small>Gatehouse, yard &amp; after hours</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-cam"/></svg></span><span><b>CCTV &amp; alarm response</b><small>Monitor, verify and respond</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-gate"/></svg></span><span><b>Access &amp; gate control</b><small>Keep the right people moving</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-shield"/></svg></span><span><b>Asset protection</b><small>Safeguard equipment &amp; infrastructure</small></span></a>
-            <a href="index.html#services"><span class="ico"><svg><use href="#i-brief"/></svg></span><span><b>Corporate security</b><small>Protection for your workplace</small></span></a>
+            <a href="index.html#services"><b>Fire watch</b><small>Hot work &amp; system impairments</small></a>
+            <a href="index.html#services"><b>Construction site security</b><small>Protect people, equipment, progress</small></a>
+            <a href="index.html#services"><b>Mobile patrol</b><small>Marked patrols &amp; responsive checks</small></a>
+            <a href="index.html#services"><b>Retail &amp; loss prevention</b><small>Safer for shoppers and staff</small></a>
+            <a href="index.html#services"><b>Executive protection</b><small>Discreet protection &amp; transport</small></a>
+            <a href="index.html#services"><b>Concierge security</b><small>Welcoming presence, controlled access</small></a>
+            <a href="index.html#services"><b>Strata &amp; residential</b><small>Everyday peace of mind</small></a>
+            <a href="index.html#services"><b>Industrial &amp; warehouse</b><small>Gatehouse, yard &amp; after hours</small></a>
+            <a href="index.html#services"><b>CCTV &amp; alarm response</b><small>Monitor, verify and respond</small></a>
+            <a href="index.html#services"><b>Access &amp; gate control</b><small>Keep the right people moving</small></a>
+            <a href="index.html#services"><b>Asset protection</b><small>Safeguard equipment &amp; infrastructure</small></a>
+            <a href="index.html#services"><b>Corporate security</b><small>Protection for your workplace</small></a>
               </div>
             </div>
           </div>
