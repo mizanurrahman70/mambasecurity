@@ -141,8 +141,6 @@ h3{font-size:17px;font-weight:700}
 .hero-inner{padding:0;max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
 .hero .eyebrow::after{content:"";width:18px;height:2px;background:var(--red)}
 .hero-actions{justify-content:center}
-.video-btn{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:0}
-.video-btn:hover{color:#fff}
 @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
 .hero h1{color:#fff}
 .hero p{color:#d3d5d9;max-width:560px}
@@ -586,7 +584,7 @@ h3{font-size:17px;font-weight:700}
 <header class="header">
   <div class="wrap header-main">
     <a href="#" class="logo" aria-label="Mamba Security home">
-      <img src="images/logo.png" alt="Mamba Security" width="250" height="45">
+      <img src="images/logo-transparent.png" alt="Mamba Security" width="250" height="45">
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>
@@ -636,8 +634,7 @@ h3{font-size:17px;font-weight:700}
   </video>
   <div class="hero-main">
     <div class="hero-top">
-      <span class="live">24/7 DISPATCH / BRITISH COLUMBIA</span>
-      <button class="video-btn" id="videoBtn" aria-label="Pause background video"><span id="videoIcon">Ⅱ</span> MUTED LOOP • <span id="videoTime">00:00</span></button>
+  
     </div>
     <div class="wrap">
       <div class="hero-inner">
@@ -1186,7 +1183,7 @@ h3{font-size:17px;font-weight:700}
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="brand">
-      <a href="#" class="logo"><img src="images/logo.png" alt="Mamba Security" width="250" height="45"></a>
+      <a href="#" class="logo"><img src="images/logo-transparent.png" alt="Mamba Security" width="250" height="45"></a>
       <p><strong>Local presence. Provincial coverage.</strong>2722 Allwood St<br>Abbotsford, BC V2T 1X9<br><a href="tel:6723379111">672-337-9111</a><br><a href="mailto:admin@mambasecurity.pro">admin@mambasecurity.pro</a></p>
       <div class="socials">
         <a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
@@ -1320,18 +1317,6 @@ h3{font-size:17px;font-weight:700}
     }
   });
   dd.querySelectorAll('.dd-grid a').forEach(a => a.addEventListener('click', () => { dd.classList.remove('open'); dd.blur(); }));
-
-  // Hero video play/pause + timer
-  const video = document.getElementById('heroVideo');
-  const vBtn = document.getElementById('videoBtn');
-  const vIcon = document.getElementById('videoIcon');
-  const vTime = document.getElementById('videoTime');
-  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-  video.addEventListener('timeupdate', () => { vTime.textContent = fmt(video.currentTime); });
-  vBtn.addEventListener('click', () => {
-    if (video.paused) { video.play(); vIcon.textContent = 'Ⅱ'; vBtn.setAttribute('aria-label', 'Pause background video'); }
-    else { video.pause(); vIcon.textContent = '▶'; vBtn.setAttribute('aria-label', 'Play background video'); }
-  });
 
   // Coverage tabs: switch region panel and highlight its radar ring
   const covTabs = document.querySelectorAll('.cov-tab');
