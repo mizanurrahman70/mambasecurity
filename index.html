@@ -207,10 +207,49 @@ h3{font-size:17px;font-weight:700}
 .service p{color:var(--muted);font-size:13.5px;margin-top:4px}
 
 /* ---------- Sectors ---------- */
-.sector-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.sector{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);font-weight:600;font-size:14px;color:var(--ink);transition:border-color .2s,color .2s}
-.sector:hover{border-color:var(--red);color:var(--red)}
-.sector em{font-style:normal;color:var(--red)}
+.sectors-head{text-align:center;margin-bottom:40px}
+.sectors-head .eyebrow::after{content:"";width:18px;height:2px;background:var(--red)}
+.sectors-head .lead{margin:10px auto 0;max-width:520px}
+.sectors{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(28px,4vw,56px);align-items:stretch}
+.sector-stage{position:relative;min-height:540px;overflow:hidden;background:var(--ink);border-radius:var(--radius)}
+.sector-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.sector-slide.is-active{opacity:1;visibility:visible}
+.sector-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s ease-out}
+.sector-slide.is-active img{transform:scale(1)}
+.sector-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,18,20,0) 40%,rgba(17,18,20,.55) 100%)}
+.sector-slide figcaption{position:absolute;left:24px;bottom:24px;z-index:1;width:min(400px,calc(100% - 48px));padding:24px 26px;background:#fff;border-top:3px solid var(--red);border-radius:var(--radius);box-shadow:0 18px 40px rgba(0,0,0,.25);opacity:0;transform:translateY(14px);transition:opacity .45s ease .2s,transform .45s ease .2s}
+.sector-slide.is-active figcaption{opacity:1;transform:none}
+.sector-num{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+.sector-slide h3{font-size:22px;margin-bottom:8px}
+.sector-slide p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-bottom:14px}
+.sector-tabs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;border-top:1px solid var(--line)}
+.sector-tabs li{flex:1;border-bottom:1px solid var(--line)}
+.sector-tabs button{position:relative;width:100%;height:100%;display:flex;align-items:center;gap:18px;padding:16px 0 16px 20px;background:none;border:0;font:inherit;font-weight:600;font-size:16px;color:#8a8d94;text-align:left;cursor:pointer;transition:color .25s,padding .25s}
+.sector-tabs button span{font-size:12px;font-weight:700;letter-spacing:.1em;color:#b4b6bb;transition:color .25s}
+.sector-tabs button::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:var(--line)}
+.sector-tabs button::after{content:"";position:absolute;left:0;top:14px;width:2px;height:0;background:var(--red)}
+.sector-tabs button:hover{color:var(--ink)}
+.sector-tabs button.is-active{color:var(--ink);padding-left:26px}
+.sector-tabs button.is-active span{color:var(--red)}
+.sector-tabs button.is-active::after{height:calc(100% - 28px);transition:height .3s}
+.sectors.is-auto .sector-tabs button.is-active::after{animation:sector-progress 5s linear forwards;transition:none}
+.sectors.is-paused .sector-tabs button.is-active::after{animation-play-state:paused}
+@keyframes sector-progress{from{height:0}to{height:calc(100% - 28px)}}
+@media (max-width:960px){
+  .sectors{grid-template-columns:1fr}
+  .sector-stage{min-height:460px}
+  .sector-tabs{flex-direction:row;overflow-x:auto;border-top:0;border-bottom:1px solid var(--line);scrollbar-width:none;order:-1}
+  .sector-tabs::-webkit-scrollbar{display:none}
+  .sector-tabs li{flex:0 0 auto;border:0}
+  .sector-tabs button,.sector-tabs button.is-active{padding:12px 16px;white-space:nowrap;font-size:14.5px;gap:8px}
+  .sector-tabs button::before{display:none}
+  .sector-tabs button::after,.sector-tabs button.is-active::after{top:auto;bottom:-1px;left:0;height:2px;width:0}
+  .sector-tabs button.is-active::after{width:100%}
+  .sectors.is-auto .sector-tabs button.is-active::after{animation-name:sector-progress-x}
+}
+@keyframes sector-progress-x{from{width:0}to{width:100%}}
+@media (max-width:520px){.sector-stage{min-height:420px}.sector-slide figcaption{left:14px;bottom:14px;width:calc(100% - 28px);padding:20px}}
+@media (prefers-reduced-motion:reduce){.sector-slide img{transition:none;transform:none}}
 
 /* ---------- Case study ---------- */
 .case{display:grid;grid-template-columns:1fr 1.15fr;min-height:520px}
@@ -571,22 +610,34 @@ h3{font-size:17px;font-weight:700}
 <!-- Sectors -->
 <section class="section" id="sectors">
   <div class="wrap">
-    <div class="section-head">
+    <div class="sectors-head">
       <div>
         <span class="eyebrow">Sectors we protect</span>
         <h2>Your industry. Our expertise.</h2>
-        <p class="lead">Practical security shaped around your people, places and operations.</p>
       </div>
+      <p class="lead">Practical security shaped around your people, places and operations.</p>
     </div>
-    <div class="sector-grid">
-      <a href="#" class="sector">Municipal &amp; public sector <em>↗</em></a>
-      <a href="#" class="sector">Utilities &amp; energy <em>↗</em></a>
-      <a href="#" class="sector">Construction <em>↗</em></a>
-      <a href="#" class="sector">Logistics <em>↗</em></a>
-      <a href="#" class="sector">Retail plazas <em>↗</em></a>
-      <a href="#" class="sector">Restoration &amp; insurance <em>↗</em></a>
-      <a href="#" class="sector">First Nations communities <em>↗</em></a>
-      <a href="#" class="sector">Events &amp; entertainment <em>↗</em></a>
+    <div class="sectors">
+      <div class="sector-stage" aria-live="polite">
+        <figure class="sector-slide is-active"><img src="images/social-5.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">01 / 08</span><h3>Municipal &amp; public sector</h3><p>Patrols, facility security and community support for civic buildings, parks and public spaces.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/article-wildfire.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">02 / 08</span><h3>Utilities &amp; energy</h3><p>Site checks and access control for substations, yards and remote infrastructure.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/hero.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">03 / 08</span><h3>Construction</h3><p>After-hours guarding, fire watch and gate control that protect equipment and keep projects on schedule.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/patrol.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">04 / 08</span><h3>Logistics</h3><p>Gatehouse, yard and warehouse coverage to keep goods and vehicles moving safely.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/social-1.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">05 / 08</span><h3>Retail plazas</h3><p>A visible, friendly presence that deters theft and keeps shoppers and tenants at ease.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/emergency.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">06 / 08</span><h3>Restoration &amp; insurance</h3><p>Rapid site securing after fire, flood or break-ins, so properties stay protected while work is done.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/first-nations.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">07 / 08</span><h3>First Nations communities</h3><p>Respectful, community-focused security and emergency support, delivered in partnership.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/article-festival.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">08 / 08</span><h3>Events &amp; entertainment</h3><p>Crowd management, entry screening and on-site response for festivals, venues and private events.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+      </div>
+      <ol class="sector-tabs" role="tablist" aria-label="Sectors">
+        <li><button type="button" role="tab" class="is-active" aria-selected="true"><span>01</span>Municipal &amp; public sector</button></li>
+        <li><button type="button" role="tab" aria-selected="false"><span>02</span>Utilities &amp; energy</button></li>
+        <li><button type="button" role="tab" aria-selected="false"><span>03</span>Construction</button></li>
+        <li><button type="button" role="tab" aria-selected="false"><span>04</span>Logistics</button></li>
+        <li><button type="button" role="tab" aria-selected="false"><span>05</span>Retail plazas</button></li>
+        <li><button type="button" role="tab" aria-selected="false"><span>06</span>Restoration &amp; insurance</button></li>
+        <li><button type="button" role="tab" aria-selected="false"><span>07</span>First Nations communities</button></li>
+        <li><button type="button" role="tab" aria-selected="false"><span>08</span>Events &amp; entertainment</button></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -927,6 +978,51 @@ h3{font-size:17px;font-weight:700}
     toggle.setAttribute('aria-expanded', open);
   });
 
+
+  // Sectors: tabs swap the image + caption; auto-advance until the visitor picks one
+  const sectorsEl = document.querySelector('.sectors');
+  const sectorTabs = [...document.querySelectorAll('.sector-tabs button')];
+  const sectorSlides = document.querySelectorAll('.sector-slide');
+  const SECTOR_DELAY = 5000;
+  let sectorIdx = 0, sectorTimer = null, sectorLeft = SECTOR_DELAY, sectorStart = 0;
+  const showSector = i => {
+    sectorIdx = i;
+    sectorTabs.forEach((t, j) => {
+      t.classList.toggle('is-active', j === i);
+      t.setAttribute('aria-selected', j === i);
+      sectorSlides[j].classList.toggle('is-active', j === i);
+    });
+    if (window.matchMedia('(max-width:960px)').matches) {
+      const tab = sectorTabs[i], bar = tab.closest('.sector-tabs');
+      bar.scrollTo({ left: tab.parentElement.offsetLeft - 16, behavior: 'smooth' });
+    }
+  };
+  const runSectors = ms => {
+    clearTimeout(sectorTimer);
+    sectorStart = Date.now(); sectorLeft = ms;
+    sectorTimer = setTimeout(() => {
+      // restart the progress animation on the next tab
+      sectorsEl.classList.remove('is-auto'); void sectorsEl.offsetWidth; sectorsEl.classList.add('is-auto');
+      showSector((sectorIdx + 1) % sectorTabs.length);
+      runSectors(SECTOR_DELAY);
+    }, ms);
+  };
+  const stopSectors = () => { clearTimeout(sectorTimer); sectorTimer = null; sectorsEl.classList.remove('is-auto', 'is-paused'); };
+  sectorTabs.forEach((t, i) => t.addEventListener('click', () => { stopSectors(); showSector(i); }));
+  sectorsEl.addEventListener('mouseenter', () => {
+    if (!sectorTimer) return;
+    clearTimeout(sectorTimer); sectorLeft -= Date.now() - sectorStart;
+    sectorsEl.classList.add('is-paused');
+  });
+  sectorsEl.addEventListener('mouseleave', () => {
+    if (!sectorsEl.classList.contains('is-paused')) return;
+    sectorsEl.classList.remove('is-paused'); runSectors(Math.max(sectorLeft, 0));
+  });
+  if (!window.matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e], obs) => {
+      if (e.isIntersecting) { sectorsEl.classList.add('is-auto'); runSectors(SECTOR_DELAY); obs.disconnect(); }
+    }, { threshold: .35 }).observe(sectorsEl);
+  }
 
   // Client logo marquee: duplicate each row for a seamless loop
   document.querySelectorAll('.logo-row').forEach(row => {
