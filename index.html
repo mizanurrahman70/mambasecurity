@@ -269,7 +269,6 @@ h3{font-size:17px;font-weight:700}
 .four > div + div{padding-left:28px;border-left:1px solid var(--line)}
 .four .n{display:block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:28px}
 .four p{color:var(--muted);font-size:14px;margin-top:8px}
-.how .four{border-top-color:var(--red)}
 /* Why Mamba: centered head, photo flanked by points */
 .why-layout{display:grid;grid-template-columns:1fr minmax(300px,440px) 1fr;gap:56px;align-items:center}
 .why-col{display:flex;flex-direction:column;gap:44px}
@@ -291,7 +290,30 @@ h3{font-size:17px;font-weight:700}
   .why-layout{grid-template-columns:1fr}
   .why-col{gap:28px}
 }
-.how .four h3{font-size:22px}
+/* How it works: expanding photo panels */
+.flow{display:flex;gap:12px;height:440px}
+.flow-step{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:var(--radius);background:var(--ink);color:#fff;cursor:pointer;outline:none;transition:flex-grow .55s cubic-bezier(.6,0,.2,1)}
+.flow-step::before{content:"";position:absolute;inset:0;background:var(--img) var(--pos)/cover;filter:grayscale(1);opacity:.35;transform:scale(1.04);transition:opacity .5s,filter .5s,transform .8s}
+.flow-step::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,18,20,.15) 0%,rgba(17,18,20,.92) 85%)}
+.flow-step > *{position:relative;z-index:1}
+.flow-label{position:absolute;left:24px;bottom:28px;font-family:"Barlow Condensed","Inter",sans-serif;font-weight:600;font-size:22px;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);transition:opacity .3s}
+.flow-body{position:absolute;left:28px;right:28px;bottom:28px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .45s;pointer-events:none}
+.flow-body h3::before{content:"";display:block;width:32px;height:3px;background:var(--red);margin-bottom:16px}
+.flow-body h3{color:#fff;font-size:30px}
+.flow-body p{color:#c9cbd0;font-size:15px;margin-top:8px;max-width:340px}
+/* open state: first panel by default, or whichever is hovered / focused */
+.flow-step:hover,.flow-step:focus,.flow:not(:hover):not(:focus-within) .flow-step:first-child{flex-grow:3.2}
+.flow-step:hover::before,.flow-step:focus::before,.flow:not(:hover):not(:focus-within) .flow-step:first-child::before{opacity:.85;filter:grayscale(0);transform:scale(1)}
+.flow-step:hover .flow-body,.flow-step:focus .flow-body,.flow:not(:hover):not(:focus-within) .flow-step:first-child .flow-body{opacity:1;transform:none;transition-delay:.15s}
+.flow-step:focus-visible{box-shadow:0 0 0 3px var(--red)}
+@media (max-width:860px),(hover:none){
+  .flow{flex-direction:column;height:auto}
+  .flow-step{min-height:220px;cursor:default}
+  .flow-step::before{opacity:.75;filter:none}
+    .flow-label{display:none}
+  .flow-body{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.flow-step,.flow-step::before,.flow-body,.flow-label{transition:none}}
 
 /* ---------- Trusted ---------- */
 .trusted-head{text-align:center;margin-bottom:36px}
@@ -351,11 +373,66 @@ h3{font-size:17px;font-weight:700}
 .privacy{font-size:12px;color:#7d8087;margin-top:16px}
 
 /* ---------- Areas ---------- */
-.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.area h4{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--red);margin-bottom:14px;text-transform:uppercase}
-.area ul{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.area a{display:block;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);font-size:13.5px;font-weight:500}
-.area a:hover{border-color:var(--red);color:var(--red)}
+.coverage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px -40px rgba(17,18,20,.35)}
+/* coverage radar panel */
+.cov-radar{position:relative;background:radial-gradient(circle at 50% 42%,#2a0b0d 0%,var(--ink) 62%);color:#fff;padding:48px 40px 0;display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden}
+.cov-radar::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.cov-scope{position:relative;width:min(100%,400px);aspect-ratio:1;margin:0 auto}
+.cov-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px dashed rgba(255,255,255,.22);border-radius:50%;transition:border-color .35s,background .35s}
+.cov-ring[data-ring="in"]{width:100%;height:100%}
+.cov-ring[data-ring="mv"]{width:66%;height:66%}
+.cov-ring[data-ring="fv"]{width:34%;height:34%}
+.cov-ring b{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--ink);padding:3px 9px;border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a3a6ad;white-space:nowrap;transition:color .35s,border-color .35s,background .35s}
+.cov-ring.is-active{border:1.5px solid var(--red);background:rgba(215,20,26,.08)}
+.cov-ring.is-active b{background:var(--red);border-color:var(--red);color:#fff}
+.cov-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(215,20,26,.35),rgba(215,20,26,0) 22%,transparent);animation:cov-spin 6s linear infinite}
+@keyframes cov-spin{to{transform:rotate(360deg)}}
+.cov-core{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);background:var(--red);border-radius:50%;box-shadow:0 0 0 4px rgba(215,20,26,.3)}
+.cov-core i{position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--red);animation:cov-ping 2.2s ease-out infinite}
+@keyframes cov-ping{from{transform:scale(1);opacity:1}to{transform:scale(3.4);opacity:0}}
+.cov-hq{position:absolute;left:50%;top:calc(50% + 16px);transform:translateX(-50%);font-family:"Barlow Condensed","Inter",sans-serif;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.cov-stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.12);margin:0 -40px}
+.cov-stats div{padding:22px 0;text-align:center}
+.cov-stats div + div{border-left:1px solid rgba(255,255,255,.12)}
+.cov-stats dt{font-family:"Barlow Condensed","Inter",sans-serif;font-size:34px;font-weight:700;line-height:1;color:#fff}
+.cov-stats dd{margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8d9097}
+/* coverage region info */
+.cov-info{display:flex;flex-direction:column;padding:40px 44px}
+.cov-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:28px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.cov-tabs::-webkit-scrollbar{display:none}
+.cov-tab{display:inline-flex;align-items:center;gap:8px;padding:14px 16px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.cov-tab small{font-size:11px;font-weight:700;padding:2px 7px;border-radius:var(--radius);background:var(--bg-soft);color:var(--muted);transition:background .2s,color .2s}
+.cov-tab:hover{color:var(--ink)}
+.cov-tab.is-active{color:var(--ink);border-bottom-color:var(--red)}
+.cov-tab.is-active small{background:var(--red);color:#fff}
+.cov-tab:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.cov-panel.is-active{animation:cov-in .45s ease both}
+@keyframes cov-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cov-tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.cov-panel p{margin-top:8px;color:var(--muted);max-width:480px}
+.cov-cities{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;margin-top:24px}
+.cov-cities li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.cov-cities a{flex:1;display:flex;align-items:center;gap:10px;padding:12px 0;font-size:14px;font-weight:500;color:var(--ink);transition:color .2s,padding .2s}
+.cov-cities a::before{content:"";width:6px;height:6px;border:1.5px solid var(--red);transform:rotate(45deg);flex:none;transition:background .2s}
+.cov-cities a:hover{color:var(--red);padding-left:4px}
+.cov-cities a:hover::before{background:var(--red)}
+.cov-cities .is-hq a{font-weight:700}
+.cov-cities .is-hq a::before{background:var(--red)}
+.cov-cities em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--red);padding:2px 6px;border-radius:2px}
+.cov-foot{margin-top:auto;padding-top:32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+@media (max-width:1024px){
+  .coverage{grid-template-columns:1fr}
+  .cov-scope{width:min(100%,340px)}
+}
+@media (max-width:640px){
+  .cov-radar{padding:36px 20px 0}
+  .cov-stats{margin:0 -20px}
+  .cov-info{padding:28px 20px}
+  .cov-cities{grid-template-columns:repeat(2,1fr);gap:0 16px}
+  .cov-tab{padding:12px 10px;font-size:13px}
+  .cov-foot{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.cov-sweep,.cov-core i,.cov-panel.is-active{animation:none}}
 
 /* ---------- Resources ---------- */
 .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -402,8 +479,6 @@ h3{font-size:17px;font-weight:700}
 .socials a{width:34px;height:34px;border:1px solid #2c2d32;border-radius:var(--radius);display:grid;place-items:center}
 .socials a:hover{border-color:var(--red);color:var(--red)}
 .socials svg{width:15px;height:15px}
-.footer-areas{border-top:1px solid #1f2024;padding:28px 0}
-.footer-areas ul{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin-top:4px}
 .footer-bottom{border-top:1px solid #1f2024;padding:20px 0;font-size:12.5px}
 .footer-bottom .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .footer-bottom nav{display:flex;gap:20px}
@@ -422,8 +497,6 @@ h3{font-size:17px;font-weight:700}
   .contact-grid,.faq-grid{grid-template-columns:1fr;gap:40px}
   .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .areas-grid{grid-template-columns:1fr}
-  .area ul{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:1200px){
   .header-cta .btn-outline{display:none}
@@ -445,7 +518,6 @@ h3{font-size:17px;font-weight:700}
   .services-grid,.purpose-grid,.res-grid,.sector-grid,.four,.form-row,.footer-grid{grid-template-columns:1fr}
   .four > div,.four > div + div{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
   .logos{grid-template-columns:repeat(2,1fr)}
-  .area ul{grid-template-columns:repeat(2,1fr)}
   .hero-top .live{display:none}
 }
 </style>
@@ -720,14 +792,29 @@ h3{font-size:17px;font-weight:700}
 <!-- How it works -->
 <section class="section soft how">
   <div class="wrap">
-    <span class="eyebrow">How it works</span>
-    <h2 style="margin-bottom:40px">One call. A clear plan.</h2>
-    <div class="four">
-      <div><span class="n">01</span><h3>Call</h3><p>Tell us what’s happening and where.</p></div>
-      <div><span class="n">02</span><h3>Dispatch</h3><p>We coordinate the right team and coverage.</p></div>
-      <div><span class="n">03</span><h3>On site</h3><p>Officers arrive, assess and secure.</p></div>
-      <div><span class="n">04</span><h3>Report</h3><p>Stay informed with clear incident reporting.</p></div>
+    <div class="section-head center">
+      <span class="eyebrow">How it works</span>
+      <h2>One call. A clear plan.</h2>
+      <p class="lead">From your first call to the final report, you always know what happens next.</p>
     </div>
+    <ol class="flow">
+      <li class="flow-step" tabindex="0" style="--img:url('images/patrol.jpg');--pos:center 30%">
+        <span class="flow-label">Call</span>
+        <div class="flow-body"><h3>Call</h3><p>Tell us what’s happening and where.</p></div>
+      </li>
+      <li class="flow-step" tabindex="0" style="--img:url('images/social-3.jpg');--pos:center">
+        <span class="flow-label">Dispatch</span>
+        <div class="flow-body"><h3>Dispatch</h3><p>We coordinate the right team and coverage.</p></div>
+      </li>
+      <li class="flow-step" tabindex="0" style="--img:url('images/hero.jpg');--pos:center 30%">
+        <span class="flow-label">On site</span>
+        <div class="flow-body"><h3>On site</h3><p>Officers arrive, assess and secure.</p></div>
+      </li>
+      <li class="flow-step" tabindex="0" style="--img:url('images/social-4.jpg');--pos:30% center">
+        <span class="flow-label">Report</span>
+        <div class="flow-body"><h3>Report</h3><p>Stay informed with clear incident reporting.</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -894,20 +981,46 @@ h3{font-size:17px;font-weight:700}
 <!-- Areas -->
 <section class="section soft" id="areas">
   <div class="wrap">
-    <span class="eyebrow">Local teams. BC wide reach.</span>
-    <h2>Protecting communities across BC.</h2>
-    <p class="lead" style="margin-bottom:40px">Based in Abbotsford. Ready for the Fraser Valley, Metro Vancouver and beyond.</p>
-    <div class="areas-grid">
-      <div class="area"><h4>Fraser Valley</h4><ul>
-        <li><a href="#">Abbotsford</a></li><li><a href="#">Chilliwack</a></li><li><a href="#">Mission</a></li><li><a href="#">Hope</a></li>
-        <li><a href="#">Kent / Agassiz</a></li><li><a href="#">Harrison Hot Springs</a></li><li><a href="#">Langley</a></li></ul></div>
-      <div class="area"><h4>Metro Vancouver</h4><ul>
-        <li><a href="#">Vancouver</a></li><li><a href="#">Surrey</a></li><li><a href="#">Burnaby</a></li><li><a href="#">Richmond</a></li>
-        <li><a href="#">Delta</a></li><li><a href="#">White Rock</a></li><li><a href="#">Maple Ridge</a></li><li><a href="#">Pitt Meadows</a></li>
-        <li><a href="#">New Westminster</a></li><li><a href="#">Coquitlam</a></li><li><a href="#">Port Coquitlam</a></li><li><a href="#">Port Moody</a></li></ul></div>
-      <div class="area"><h4>Interior &amp; Northern BC</h4><ul>
-        <li><a href="#">Kamloops</a></li><li><a href="#">Merritt</a></li><li><a href="#">Clinton</a></li><li><a href="#">Kelowna</a></li>
-        <li><a href="#">Vernon</a></li><li><a href="#">Penticton</a></li><li><a href="#">Prince George</a></li></ul></div>
+    <div class="section-head center">
+      <span class="eyebrow">Local teams. BC wide reach.</span>
+      <h2>Protecting communities across BC.</h2>
+      <p class="lead">Based in Abbotsford. Ready for the Fraser Valley, Metro Vancouver and beyond.</p>
+    </div>
+    <div class="coverage">
+      <div class="cov-radar" aria-hidden="true">
+        <div class="cov-scope">
+          <span class="cov-sweep"></span>
+          <span class="cov-ring" data-ring="in"><b>Interior &amp; North</b></span>
+          <span class="cov-ring" data-ring="mv"><b>Metro Vancouver</b></span>
+          <span class="cov-ring is-active" data-ring="fv"><b>Fraser Valley</b></span>
+          <span class="cov-core"><i></i></span>
+          <span class="cov-hq">Abbotsford HQ</span>
+        </div>
+        <dl class="cov-stats">
+          <div><dt>26</dt><dd>Communities</dd></div>
+          <div><dt>3</dt><dd>Regions</dd></div>
+          <div><dt>24/7</dt><dd>Dispatch</dd></div>
+        </dl>
+      </div>
+      <div class="cov-info">
+        <div class="cov-tabs" role="tablist" aria-label="Service regions"><button type="button" role="tab" class="cov-tab is-active" aria-selected="true" aria-controls="cov-fv" id="cov-tab-fv" data-ring="fv"><span>Fraser Valley</span><small>7</small></button><button type="button" role="tab" class="cov-tab" aria-selected="false" aria-controls="cov-mv" id="cov-tab-mv" data-ring="mv"><span>Metro Vancouver</span><small>12</small></button><button type="button" role="tab" class="cov-tab" aria-selected="false" aria-controls="cov-in" id="cov-tab-in" data-ring="in"><span>Interior &amp; Northern BC</span><small>7</small></button></div>
+        <div class="cov-panel is-active" role="tabpanel" id="cov-fv" aria-labelledby="cov-tab-fv">
+          <span class="cov-tag">Home base</span>
+          <p>Our head office is in Abbotsford, so the Fraser Valley is where our teams live and work.</p>
+          <ul class="cov-cities"><li class="is-hq"><a href="#">Abbotsford</a><em>HQ</em></li><li><a href="#">Chilliwack</a></li><li><a href="#">Mission</a></li><li><a href="#">Hope</a></li><li><a href="#">Kent / Agassiz</a></li><li><a href="#">Harrison Hot Springs</a></li><li><a href="#">Langley</a></li></ul>
+        </div>
+        <div class="cov-panel" role="tabpanel" id="cov-mv" aria-labelledby="cov-tab-mv" hidden>
+          <span class="cov-tag">Daily coverage</span>
+          <p>Patrols, guards and site security across the Lower Mainland, a short drive from our base.</p>
+          <ul class="cov-cities"><li><a href="#">Vancouver</a></li><li><a href="#">Surrey</a></li><li><a href="#">Burnaby</a></li><li><a href="#">Richmond</a></li><li><a href="#">Delta</a></li><li><a href="#">White Rock</a></li><li><a href="#">Maple Ridge</a></li><li><a href="#">Pitt Meadows</a></li><li><a href="#">New Westminster</a></li><li><a href="#">Coquitlam</a></li><li><a href="#">Port Coquitlam</a></li><li><a href="#">Port Moody</a></li></ul>
+        </div>
+        <div class="cov-panel" role="tabpanel" id="cov-in" aria-labelledby="cov-tab-in" hidden>
+          <span class="cov-tag">Deployed on demand</span>
+          <p>Emergency, wildfire and project deployments wherever communities need support.</p>
+          <ul class="cov-cities"><li><a href="#">Kamloops</a></li><li><a href="#">Merritt</a></li><li><a href="#">Clinton</a></li><li><a href="#">Kelowna</a></li><li><a href="#">Vernon</a></li><li><a href="#">Penticton</a></li><li><a href="#">Prince George</a></li></ul>
+        </div>
+        <div class="cov-foot"><span>Don&rsquo;t see your community? We deploy across BC.</span><a href="#quote" class="btn btn-red">Ask about your location &#8599;</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1061,14 +1174,6 @@ h3{font-size:17px;font-weight:700}
       </ul>
     </div>
   </div>
-  <div class="footer-areas">
-    <div class="wrap">
-      <h5>Areas we serve</h5>
-      <ul>
-        <li><a href="#">Abbotsford</a></li><li><a href="#">Chilliwack</a></li><li><a href="#">Mission</a></li><li><a href="#">Hope</a></li><li><a href="#">Kent / Agassiz</a></li><li><a href="#">Harrison Hot Springs</a></li><li><a href="#">Langley</a></li><li><a href="#">Maple Ridge</a></li><li><a href="#">Pitt Meadows</a></li><li><a href="#">Surrey</a></li><li><a href="#">White Rock</a></li><li><a href="#">Delta</a></li><li><a href="#">Richmond</a></li><li><a href="#">Vancouver</a></li><li><a href="#">Burnaby</a></li><li><a href="#">New Westminster</a></li><li><a href="#">Coquitlam</a></li><li><a href="#">Port Coquitlam</a></li><li><a href="#">Port Moody</a></li><li><a href="#">Kamloops</a></li><li><a href="#">Merritt</a></li><li><a href="#">Clinton</a></li><li><a href="#">Kelowna</a></li><li><a href="#">Vernon</a></li><li><a href="#">Penticton</a></li><li><a href="#">Prince George</a></li>
-      </ul>
-    </div>
-  </div>
   <div class="footer-bottom">
     <div class="wrap">
       <span>© 2026 Mamba Security Ltd. All rights reserved.</span>
@@ -1172,6 +1277,14 @@ h3{font-size:17px;font-weight:700}
     if (video.paused) { video.play(); vIcon.textContent = 'Ⅱ'; vBtn.setAttribute('aria-label', 'Pause background video'); }
     else { video.pause(); vIcon.textContent = '▶'; vBtn.setAttribute('aria-label', 'Play background video'); }
   });
+
+  // Coverage tabs: switch region panel and highlight its radar ring
+  const covTabs = document.querySelectorAll('.cov-tab');
+  covTabs.forEach(tab => tab.addEventListener('click', () => {
+    covTabs.forEach(t => { const on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
+    document.querySelectorAll('.cov-panel').forEach(p => { const on = p.id === tab.getAttribute('aria-controls'); p.classList.toggle('is-active', on); p.hidden = !on; });
+    document.querySelectorAll('.cov-ring').forEach(r => r.classList.toggle('is-active', r.dataset.ring === tab.dataset.ring));
+  }));
 </script>
 </body>
 </html>
