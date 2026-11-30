@@ -187,8 +187,13 @@ h3{font-size:17px;font-weight:700}
 .review-grid .review-card{width:auto}
 @media (max-width:860px){.review-grid{grid-template-columns:1fr}}
 /* Quote form emergency */
-.emergency-note{margin-top:10px;padding:12px 14px;background:#c8141a;color:#fff;border-radius:var(--radius);font-size:14px;font-weight:600}
-.emergency-note a{color:#fff;text-decoration:underline}
+.num-ico{display:inline-block;width:.78em;height:.78em;margin-right:.32em;vertical-align:-.04em;flex:none}
+.emergency-note{margin-top:10px;padding:14px;background:#c8141a;color:#fff;border-radius:var(--radius);font-size:14px;font-weight:600;line-height:1.4}
+.emergency-note:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.emergency-note b{display:block;font-size:15px}
+.emergency-note span{font-weight:500}
+.emergency-note .en-call{display:inline-flex;align-items:center;padding:10px 14px;background:#fff;color:#c8141a;border-radius:var(--radius);font-weight:700;white-space:nowrap;text-decoration:none}
+.emergency-note .en-call:hover{background:#111214;color:#fff}
 .form-error{margin-top:12px;color:#ff8a8d;font-size:13px}
 
 /* ---------- Services ---------- */
@@ -715,7 +720,7 @@ html,body{overflow-x:clip}
         <a class="social ig" href="https://www.instagram.com/securemamba" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
         <a class="social wa" href="https://wa.me/16723379111" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       </span>
-      <a class="hiring" href="contact.html">We’re hiring ↗</a>
+      <a class="hiring" href="contact-us/index.html">We’re hiring ↗</a>
     </div>
   </div>
 </div>
@@ -784,7 +789,7 @@ html,body{overflow-x:clip}
         <li><a href="#areas">Areas We Serve</a></li>
         <li><a href="about-us/index.html">About</a></li>
         <li><a href="#resources">Resources</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact-us/index.html">Contact</a></li>
       </ul>
     </nav>
     <div class="header-cta">
@@ -957,7 +962,7 @@ html,body{overflow-x:clip}
       <p class="lead">Tell us what you need. We’ll connect you with the right security solution.</p>
       <div class="immediate">
         <small>FOR IMMEDIATE ASSISTANCE</small>
-        <a href="tel:6723379111">672-337-9111</a>
+        <a href="tel:+16723379111"><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>672-337-9111</a>
         <span>24/7 emergency dispatch</span>
       </div>
     </div>
@@ -989,7 +994,7 @@ html,body{overflow-x:clip}
             <option>Event Security</option>
             <option>Other</option>
           </select>
-          <div class="emergency-note" id="emergencyNote" role="alert" hidden>Call now for fastest response: <a href="tel:+16723379111">672-337-9111</a></div>
+          <div class="emergency-note" id="emergencyNote" role="alert" hidden><span><b>Need guards today?</b>Call now for the fastest response.</span><a class="en-call" href="tel:+16723379111"><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>Call now: 672-337-9111</a></div>
         </div>
         <div class="field"><label for="city">City *</label><input id="city" name="city" required placeholder="Your city"></div>
       </div>
@@ -1278,9 +1283,9 @@ html,body{overflow-x:clip}
         <li><a href="about-us/index.html">About us</a></li>
         <li><a href="about-us/index.html">Clients &amp; partners</a></li>
         <li><a href="about-us/index.html">Licences &amp; insurance</a></li>
-        <li><a href="contact.html">Careers</a></li>
+        <li><a href="contact-us/index.html">Careers</a></li>
         <li><a href="#resources">Resources</a></li>
-        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="contact-us/index.html">Contact us</a></li>
       </ul>
     </div>
   </div>

@@ -3,12 +3,17 @@
 /about/      /about-us/  301
 /about.html  /about-us/  301
 
+# Contact moved to the old site's URL.
+/contact       /contact-us/  301
+/contact/      /contact-us/  301
+/contact.html  /contact-us/  301
+
 # Unbuilt pages fall back to Contact until built. A real page at the same path wins.
-/services/*  /contact.html  302
-/sectors/*  /contact.html  302
-/emergency-response/*  /contact.html  302
-/emergency-response  /contact.html  302
-/event-security/*  /contact.html  302
-/event-security  /contact.html  302
-/areas-we-serve/*  /contact.html  302
-/careers/*  /contact.html  302
+/services/*  /contact-us/  302
+/sectors/*  /contact-us/  302
+/emergency-response/*  /contact-us/  302
+/emergency-response  /contact-us/  302
+/event-security/*  /contact-us/  302
+/event-security  /contact-us/  302
+/areas-we-serve/*  /contact-us/  302
+/careers/*  /contact-us/  302

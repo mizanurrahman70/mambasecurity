@@ -112,7 +112,7 @@ h3{font-size:17px;font-weight:700}
 /* ---------- Hero ---------- */
 /* full-screen hero: viewport height minus the sticky header (72px) */
 .hero{position:relative;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column;text-align:center;color:#fff;overflow:hidden;
-  background:url("images/hero/hero.jpg") center/cover,#16171a}
+  background:url("../images/hero/hero.jpg") center/cover,#16171a}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;
   background:
@@ -255,7 +255,7 @@ h3{font-size:17px;font-weight:700}
 .case-stats{display:flex;gap:48px;margin:30px 0 34px}
 .case-stats b{display:block;color:#fff;font-size:40px;font-weight:800;line-height:1}
 .case-stats span{font-size:11px;letter-spacing:.12em;font-weight:600;color:#8d9097}
-.case-img{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%),url("images/case-study/community-team.png") center 35%/cover,radial-gradient(circle at 60% 45%,#5a0c0f 0%,#1a0507 45%,#0b0b0c 75%)}
+.case-img{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%),url("../images/case-study/community-team.png") center 35%/cover,radial-gradient(circle at 60% 45%,#5a0c0f 0%,#1a0507 45%,#0b0b0c 75%)}
 .case-img .caption{position:absolute;left:28px;bottom:24px;font-size:11px;letter-spacing:.14em;font-weight:600;color:#fff}
 
 /* ---------- Why / How ---------- */
@@ -522,7 +522,7 @@ h3{font-size:17px;font-weight:700}
 .crumbs a:hover{color:#fff}
 .crumbs [aria-current]{color:#fff}
 .dark .eyebrow{color:#ff5a5f}
-.ct-hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(180deg,rgba(17,18,20,.78) 0%,rgba(17,18,20,.92) 100%),url("images/contact/hero.jpg") center/cover,var(--ink)}
+.ct-hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(180deg,rgba(17,18,20,.78) 0%,rgba(17,18,20,.92) 100%),url("../images/contact/hero.jpg") center/cover,var(--ink)}
 .ct-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--red)}
 .ct-hero .crumbs{padding-top:28px}
 .ct-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:72px;align-items:end;padding:48px 0 88px}
@@ -535,7 +535,25 @@ h3{font-size:17px;font-weight:700}
 .ct-dispatch p{margin-top:12px;font-size:14.5px;color:#a3a6ad}
 .ct-dispatch a.ct-phone{display:block;margin-top:18px;font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff}
 .ct-dispatch a.ct-phone:hover{color:#ff5a5f}
-.ct-dispatch .btn{margin-top:22px}
+.ct-dispatch .btn{margin-top:0}
+.ct-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn-wa{background:#25D366;color:#0b0b0c}
+.btn-wa:hover{background:#1ebe5a}
+.btn-wa .call-ico{width:18px;height:18px}
+.ct-phone-top{display:block;margin:0 0 22px;font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff}
+.ct-phone-top small{display:block;margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff5a5f}
+.ct-phone-top:hover{color:#ff5a5f}
+.ct-hours strong{font-size:17px;color:var(--ink)}
+/* phone icon in front of every number */
+.num-ico{display:inline-block;width:.78em;height:.78em;margin-right:.32em;vertical-align:-.04em;flex:none}
+/* emergency "Call now" box (same component as homepage) */
+.emergency-note{margin-top:10px;padding:14px;background:#c8141a;color:#fff;border-radius:var(--radius);font-size:14px;font-weight:600;line-height:1.4}
+.emergency-note:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.emergency-note b{display:block;font-size:15px}
+.emergency-note span{font-weight:500}
+.emergency-note .en-call{display:inline-flex;align-items:center;padding:10px 14px;background:#fff;color:#c8141a;border-radius:var(--radius);font-weight:700;white-space:nowrap;text-decoration:none}
+.emergency-note .en-call:hover{background:#111214;color:#fff}
+.form-error{margin-top:12px;color:#ff8a8d;font-size:13px}
 .ct-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start}
 .ct-info{position:sticky;top:112px}
 .ct-info h2{font-size:clamp(30px,3.6vw,44px)}
@@ -659,7 +677,7 @@ html,body{overflow-x:clip}
         <a class="social ig" href="https://www.instagram.com/securemamba" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
         <a class="social wa" href="https://wa.me/16723379111" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       </span>
-      <a class="hiring" href="contact.html">We’re hiring ↗</a>
+      <a class="hiring" href="index.html">We’re hiring ↗</a>
     </div>
   </div>
 </div>
@@ -667,8 +685,8 @@ html,body{overflow-x:clip}
 <!-- Header -->
 <header class="header">
   <div class="wrap header-main">
-    <a href="index.html" class="logo" aria-label="Mamba Security home">
-      <img src="images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45">
+    <a href="../index.html" class="logo" aria-label="Mamba Security home">
+      <img src="../images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45">
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>
@@ -687,7 +705,7 @@ html,body{overflow-x:clip}
           </div>
         </li>
         <li class="has-dd">
-          <a href="index.html#services" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Services <svg class="chev"><use href="#i-chev"/></svg></a>
+          <a href="../index.html#services" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Services <svg class="chev"><use href="#i-chev"/></svg></a>
           <div class="dd-panel">
             <div class="wrap">
               <div class="dd-grid">
@@ -709,7 +727,7 @@ html,body{overflow-x:clip}
           </div>
         </li>
         <li class="has-dd">
-          <a href="index.html#sectors" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Sectors <svg class="chev"><use href="#i-chev"/></svg></a>
+          <a href="../index.html#sectors" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Sectors <svg class="chev"><use href="#i-chev"/></svg></a>
           <div class="dd-panel">
             <div class="wrap">
               <div class="dd-grid">
@@ -725,10 +743,10 @@ html,body{overflow-x:clip}
           </div>
         </li>
         <li><a href="/event-security/">Event Security</a></li>
-        <li><a href="index.html#areas">Areas We Serve</a></li>
-        <li><a href="about-us/index.html">About</a></li>
-        <li><a href="index.html#resources">Resources</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="../index.html#areas">Areas We Serve</a></li>
+        <li><a href="../about-us/index.html">About</a></li>
+        <li><a href="../index.html#resources">Resources</a></li>
+        <li><a href="index.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
     <div class="header-cta">
@@ -747,19 +765,23 @@ html,body{overflow-x:clip}
 <!-- Contact hero -->
 <section class="ct-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Contact us</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span aria-current="page">Contact us</span></nav>
     <div class="ct-hero-grid">
       <div class="ct-hero-text">
         <span class="eyebrow">Contact Mamba Security</span>
         <h1>Get in touch <span>with us.</span></h1>
-        <p>Protecting your assets in the Lower Mainland starts with a single conversation. Whether you need an immediate Emergency Fire Watch team in Surrey, a long-term Construction Site Security plan in Langley, or Uniformed Security Guards for a corporate office in Abbotsford, Mamba Security is ready to deploy.</p>
-        <p>Our team is available 24/7 to provide consultations, risk assessments, and rapid security deployments across the Fraser Valley.</p>
+        <a class="ct-phone-top" href="tel:+16723379111" aria-label="Call 24/7 dispatch: 672-337-9111"><small>24/7 dispatch &amp; emergency line</small><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>672-337-9111</a>
+        <p>Whether you need emergency fire watch, wildfire checkpoint security, event staff or long-term site security anywhere in BC, Mamba Security is ready to deploy. Tell us about your site and we will put together a plan.</p>
+        <p>Our team is available 24/7 for consultations, risk assessments and rapid security deployments.</p>
       </div>
       <aside class="ct-dispatch" aria-labelledby="dispatch-title">
-        <small id="dispatch-title">24/7 Dispatch &amp; Emergency Line</small>
-        <p>If you have an urgent security breach or require Immediate Fire Watch Services in the Lower Mainland, call our dispatch center now:</p>
-        <a class="ct-phone" href="tel:6723379111">672-337-9111</a>
-        <a href="tel:6723379111" class="btn btn-red">Call dispatch now ↗</a>
+        <small id="dispatch-title">Urgent? Call now</small>
+        <p>If you have an urgent security breach or need guards today, call our dispatch centre. We answer 24/7.</p>
+        <a class="ct-phone" href="tel:+16723379111"><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>672-337-9111</a>
+        <div class="ct-cta-row">
+          <a href="tel:+16723379111" class="btn btn-red"><svg class="call-ico" aria-hidden="true"><use href="#i-phone"/></svg>Call dispatch now</a>
+          <a href="https://wa.me/16723379111" class="btn btn-wa" target="_blank" rel="noopener"><svg class="call-ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+        </div>
       </aside>
     </div>
   </div>
@@ -771,23 +793,27 @@ html,body{overflow-x:clip}
     <div class="ct-info">
       <span class="eyebrow">Request a quote</span>
       <h2>Request a Professional Security Quote</h2>
-      <p class="lead">Ready to secure your property? Fill out the form, and one of our Security Service Consultants will contact you within 24 hours to provide a tailored strategy for your specific needs in Chilliwack, Mission, or Vancouver.</p>
+      <p class="lead">Ready to secure your property? Fill out the form, and one of our Security Service Consultants will contact you within 24 hours with a tailored plan for your site, anywhere in BC.</p>
       <div class="ct-channels">
         <div class="ct-channel">
-          <h3>General inquiries &amp; administration</h3>
-          <p>For account questions, employment opportunities, or non-urgent Security Agency inquiries:</p>
+          <h3>Hours</h3>
+          <p class="ct-hours"><strong>24/7 dispatch</strong></p>
+        </div>
+        <div class="ct-channel">
+          <h3>Email</h3>
+          <p>For account questions, employment opportunities, or non-urgent inquiries:</p>
           <a class="ct-link" href="mailto:admin@mambasecurity.pro">admin@mambasecurity.pro</a>
         </div>
         <div class="ct-channel">
           <h3>Our Abbotsford office</h3>
           <p>We are locally owned and operated. Visit our headquarters to discuss your Corporate Security or Executive Protection needs:</p>
-          <address>2722 Allwood St, Abbotsford</address>
+          <address>2722 Allwood St, Abbotsford, BC V2T 1X9</address>
           <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=2722+Allwood+St+Abbotsford+BC" target="_blank" rel="noopener">Get directions ↗</a>
         </div>
       </div>
     </div>
 
-    <form class="form-card ct-form" id="quoteForm" novalidate>
+    <form class="form-card ct-form" id="quoteForm" action="../thank-you/index.html" method="post">
       <h3>Request a quote</h3>
       <p>A few details. A tailored security plan.</p>
       <div class="form-row">
@@ -797,27 +823,35 @@ html,body{overflow-x:clip}
       <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com"></div>
       <div class="form-row">
         <div class="field"><label for="service">Service required *</label>
-          <select id="service" name="service" required>
+          <select id="service" name="service" required aria-describedby="emergencyNote">
             <option value="">Select a service</option>
-            <option>Emergency &amp; wildfire response</option>
-            <option>Fire watch</option>
-            <option>Construction site security</option>
-            <option>Mobile patrol</option>
-            <option>Event security</option>
-            <option>Retail &amp; loss prevention</option>
-            <option>Uniformed security guards</option>
-            <option>Executive protection</option>
+            <option value="Emergency: need guards today">Emergency: need guards today</option>
+            <option>Fire Watch</option>
+            <option>Construction Site Security</option>
+            <option>Mobile Patrol</option>
+            <option>Retail &amp; Loss Prevention</option>
+            <option>Executive Protection</option>
+            <option>Concierge Security</option>
+            <option>Strata &amp; Residential</option>
+            <option>Industrial &amp; Warehouse</option>
+            <option>CCTV &amp; Alarm Response</option>
+            <option>Access &amp; Gate Control</option>
+            <option>Asset Protection</option>
+            <option>Corporate Security</option>
+            <option>Event Security</option>
             <option>Other</option>
           </select>
+          <div class="emergency-note" id="emergencyNote" role="alert" hidden><span><b>Need guards today?</b>Call now for the fastest response.</span><a class="en-call" href="tel:+16723379111"><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>Call now: 672-337-9111</a></div>
         </div>
-        <div class="field"><label for="city">City *</label><input id="city" name="city" required placeholder="Surrey, Langley, Chilliwack…"></div>
+        <div class="field"><label for="city">City *</label><input id="city" name="city" required autocomplete="address-level2" placeholder="Your city"></div>
       </div>
-      <div class="field"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Tell us about your site, dates and security needs…"></textarea></div>
+      <div class="field"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Tell us about your security needs…"></textarea></div>
       <div class="form-foot">
         <div class="form-checks"><span>Licensed</span><span>Bonded</span><span>$5M insured</span></div>
         <button type="submit" class="btn btn-red">Request my quote ↗</button>
       </div>
-      <p class="privacy" id="formNote" role="status">Your details stay private and are only used to respond to your enquiry.</p>
+      <p class="form-error" id="formError" role="alert" hidden>Sorry, something went wrong. Please call <a href="tel:+16723379111"><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>672-337-9111</a>.</p>
+      <p class="privacy">Your details stay private and are only used to respond to your enquiry.</p>
     </form>
   </div>
 </section>
@@ -827,8 +861,8 @@ html,body{overflow-x:clip}
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="brand">
-      <a href="index.html" class="logo"><img src="images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45"></a>
-      <p><strong>Local presence. Provincial coverage.</strong>2722 Allwood St<br>Abbotsford, BC V2T 1X9<br><a href="tel:6723379111">672-337-9111</a><br><a href="mailto:admin@mambasecurity.pro">admin@mambasecurity.pro</a></p>
+      <a href="../index.html" class="logo"><img src="../images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45"></a>
+      <p><strong>Local presence. Provincial coverage.</strong>2722 Allwood St<br>Abbotsford, BC V2T 1X9<br><a href="tel:+16723379111"><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>672-337-9111</a><br><a href="mailto:admin@mambasecurity.pro">admin@mambasecurity.pro</a></p>
       <div class="socials">
         <a href="https://www.facebook.com/profile.php?id=61554163899885" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
         <a href="https://www.instagram.com/securemamba" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
@@ -844,7 +878,7 @@ html,body{overflow-x:clip}
         <li><a href="/event-security/">Event security</a></li>
         <li><a href="/services/fire-watch/">Fire watch</a></li>
         <li><a href="/services/mobile-patrol/">Mobile patrol</a></li>
-        <li><a href="index.html#services">All services ↗</a></li>
+        <li><a href="../index.html#services">All services ↗</a></li>
       </ul>
     </div>
     <div>
@@ -861,12 +895,12 @@ html,body{overflow-x:clip}
     <div>
       <h5>Mamba Security</h5>
       <ul>
-        <li><a href="about-us/index.html">About us</a></li>
-        <li><a href="about-us/index.html">Clients &amp; partners</a></li>
-        <li><a href="about-us/index.html">Licences &amp; insurance</a></li>
-        <li><a href="contact.html">Careers</a></li>
-        <li><a href="index.html#resources">Resources</a></li>
-        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="../about-us/index.html">About us</a></li>
+        <li><a href="../about-us/index.html">Clients &amp; partners</a></li>
+        <li><a href="../about-us/index.html">Licences &amp; insurance</a></li>
+        <li><a href="index.html">Careers</a></li>
+        <li><a href="../index.html#resources">Resources</a></li>
+        <li><a href="index.html">Contact us</a></li>
       </ul>
     </div>
   </div>
@@ -877,7 +911,7 @@ html,body{overflow-x:clip}
   <div class="footer-bottom">
     <div class="wrap">
       <span>© 2026 Mamba Security Ltd. All rights reserved.</span>
-      <nav><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></nav>
+      <nav><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../accessibility.html">Accessibility</a></nav>
     </div>
   </div>
 </footer>
@@ -901,17 +935,28 @@ html,body{overflow-x:clip}
     }
   });
 
-  // Quote form: no server yet, so open a prefilled email to the office
-  const qf = document.getElementById('quoteForm');
-  const qn = document.getElementById('formNote');
-  qf.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!qf.reportValidity()) return;
-    const v = id => qf.elements[id].value.trim();
-    const body = ['Name: ' + v('name'), 'Phone: ' + v('phone'), 'Email: ' + v('email'), 'Service: ' + v('service'), 'City: ' + v('city'), '', v('msg')].join('\n');
-    location.href = 'mailto:admin@mambasecurity.pro?subject=' + encodeURIComponent('Security quote request: ' + v('service') + ', ' + v('city')) + '&body=' + encodeURIComponent(body);
-    qn.textContent = 'Your email app should now open with your details filled in. If it does not, email admin@mambasecurity.pro or call 672-337-9111.';
-  });
+  // Quote form: same component as the homepage (FormSubmit, emergency note, GA4, thank-you redirect)
+  (function(){
+    var f=document.getElementById('quoteForm');if(!f)return;
+    var sel=f.querySelector('#service'),note=document.getElementById('emergencyNote'),err=document.getElementById('formError');
+    var EMERG='Emergency: need guards today';
+    sel.addEventListener('change',function(){note.hidden=sel.value!==EMERG;});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();err.hidden=true;
+      if(!f.reportValidity())return;
+      var btn=f.querySelector('button[type=submit]');btn.disabled=true;
+      var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
+      d._subject='New contact request: '+d.service;d._template='table';d._captcha='false';
+      fetch('https://formsubmit.co/ajax/admin@mambasecurity.pro',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){if(!r.ok)throw new Error('send failed');return r.json();})
+      .then(function(){
+        window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'contact_submit',service:d.service});
+        if(typeof window.gtag==='function')window.gtag('event','contact_submit',{service:d.service});
+        setTimeout(function(){location.href=f.getAttribute('action');},300);
+      })
+      .catch(function(){btn.disabled=false;err.hidden=false;});
+    });
+  })();
 </script>
 <script>document.querySelectorAll('.has-dd').forEach(dd=>{const t=dd.querySelector('.dd-toggle');t.addEventListener('click',e=>{if(matchMedia('(max-width:860px)').matches){e.preventDefault();const o=dd.classList.toggle('open');t.setAttribute('aria-expanded',o)}});dd.querySelectorAll('.dd-grid a').forEach(a=>a.addEventListener('click',()=>dd.classList.remove('open')))});</script>
 <a class="wa-float" href="https://wa.me/16723379111" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
@@ -944,7 +989,7 @@ html,body{overflow-x:clip}
     btn.disabled=true;
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
       .then(function(r){if(!r.ok)throw 0;n.textContent='Thanks. We will be in touch shortly.';f.reset()})
-      .catch(function(){n.innerHTML='Could not send. Please call <a href="tel:+16723379111">672-337-9111</a>.'})
+      .catch(function(){n.innerHTML='Could not send. Please call <a href="tel:+16723379111"><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>672-337-9111</a>.'})
       .finally(function(){btn.disabled=false});
   });
 })();
