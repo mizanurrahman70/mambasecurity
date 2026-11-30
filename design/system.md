@@ -1,8 +1,8 @@
 # Design System: Mamba Security
-_Last checked against code: 2026-11-29_
+_Last checked against code: 2026-11-30_
 
 ## Files
-- index.html (~1345 lines), about-us/index.html (~1340 lines, served at /about-us/, root-relative paths, no `<base>`). CSS inline in each page's `<style>`, repeated per page. JS inline at the end of `<body>`.
+- index.html (~1423 lines), about-us/index.html (~1333 lines, served at /about-us/, root-relative paths, no `<base>`). CSS inline in each page's `<style>`, repeated per page. JS inline at the end of `<body>`.
 
 ## Fonts
 | Role | Family | Weights | Used on |
@@ -80,5 +80,6 @@ _Last checked against code: 2026-11-29_
 One folder per section; a photo used by two sections is copied into both, so each can be swapped for a sharper one on its own. Keep file names the same when replacing.
 - Home: hero/, purpose/, services/, sectors/, case-study/, why-mamba/, how-it-works/, resources/, social/, clients/, reviews/
 - About: about/ (hero-team, who-we-are, how-we-work-*), team/
+- The About page's hero, story, and work photos use higher-resolution local images in `images/about/`, keeping their existing filenames for page-specific crops.
 - Contact: contact/
 - Shared: brand/ (logo.png, logo-transparent.png)
