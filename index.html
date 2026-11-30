@@ -154,14 +154,14 @@ h3{font-size:17px;font-weight:700}
 .stats{position:relative;z-index:2;background:linear-gradient(180deg,#121214 0%,#0a0a0b 100%);border-top:1px solid #26262a;text-align:left;box-shadow:0 -24px 48px rgba(0,0,0,.45)}
 .stats::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--red) 20%,var(--red) 80%,transparent);opacity:.55}
 .stats-grid{display:grid;grid-template-columns:repeat(5,1fr)}
-.stat{position:relative;padding:30px 24px 26px 0;border-right:1px solid #232327;margin-right:24px}
-.stat::before{content:"";display:block;width:22px;height:2px;background:var(--red);margin-bottom:16px}
+.stat{position:relative;padding:28px 12px;border-right:1px solid #232327;margin-right:0;text-align:center}
 .stat:last-child{border-right:0}
 .stat b{display:block;font-size:34px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1}
 .stat b em{font-style:normal;color:var(--red)}
-.stat span{display:block;margin-top:10px;font-size:11px;letter-spacing:.12em;font-weight:600;color:#9b9ca3;text-transform:uppercase}
-.checks{display:flex;gap:32px;padding:4px 0 20px;font-size:12px;font-weight:400;color:#b5b5ba;flex-wrap:wrap}
-.checks span::before,.form-checks span::before{content:"✓";color:var(--red);font-weight:700;margin-right:6px}
+.stat span{display:block;margin-top:8px;font-size:11px;letter-spacing:.12em;font-weight:600;color:#8d9097;text-transform:uppercase}
+.checks{display:flex;justify-content:center;gap:8px 28px;padding:16px 0 18px;border-top:1px solid #232327;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c9cbd0;flex-wrap:wrap}
+.checks span::before{content:"✓";color:var(--red);font-weight:700;margin-right:8px}
+.form-checks span::before{content:"✓";color:var(--red);font-weight:700;margin-right:6px}
 
 /* ---------- Purpose cards ---------- */
 .purpose-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -857,13 +857,13 @@ html,body{overflow-x:clip}
   <div class="stats">
     <div class="wrap">
       <div class="stats-grid">
-        <div class="stat"><b>2022</b><span>Established</span></div>
+        <div class="stat"><b>2022</b><span>Year founded</span></div>
+        <div class="stat"><b>0</b><span>WCB claims</span></div>
         <div class="stat"><b>70<em>+</em></b><span>Active officers</span></div>
-        <div class="stat"><b>150<em>+</em></b><span>On standby</span></div>
+        <div class="stat"><b>150<em>+</em></b><span>On standby, event security</span></div>
         <div class="stat"><b>12<em>+</em></b><span>Fleet vehicles</span></div>
-        <div class="stat"><b><em>$</em>5M</b><span>Liability coverage</span></div>
       </div>
-      <div class="checks"><span>WorkSafeBC registered</span><span>Bonded</span><span>BC licensed</span></div>
+      <div class="checks"><span>BC Security Licence</span><span>$5M Liability</span><span>Bonded</span><span>WorkSafeBC Registered (0 claims)</span></div>
     </div>
   </div>
 </section>
