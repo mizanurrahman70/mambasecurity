@@ -585,8 +585,8 @@ h3{font-size:17px;font-weight:700}
 .city-chips li{margin:0}
 .city-chips a{display:inline-block;padding:6px 12px;border:1px solid #2c2d32;border-radius:var(--radius);font-size:12.5px;color:#9a9da4;transition:color .2s,border-color .2s}
 .city-chips a:hover{color:#fff;border-color:var(--red)}
-.wa-float{position:fixed;right:24px;bottom:24px;z-index:45;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#8A8A8A;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:background .2s,transform .2s}
-.wa-float:hover{background:#25D366;transform:translateY(-2px)}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:45;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:background .2s,transform .2s}
+.wa-float:hover{background:#1EBE5A;transform:translateY(-2px)}
 .wa-float svg{width:26px;height:26px}
 .m-bar{display:none}
 .q-dialog{border:0;border-radius:var(--radius);padding:0;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;color:var(--text)}
@@ -925,7 +925,7 @@ html,body{overflow-x:clip}
       <div class="sector-stage" aria-live="polite">
         <figure class="sector-slide is-active"><img src="images/sectors/municipal.jpg" alt="Marked Mamba Security patrol truck in a public parking lot" loading="lazy"><figcaption><span class="sector-num">01 / 08</span><h3>Municipal &amp; public sector</h3><p>Patrols, facility security and community support for civic buildings, parks and public spaces.</p><a href="/sectors/municipal-public-sector/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
         <figure class="sector-slide"><img src="images/sectors/utilities-energy.jpg" alt="Mamba officer watching over a fenced utility yard" loading="lazy" style="object-position:center 30%"><figcaption><span class="sector-num">02 / 08</span><h3>Utilities &amp; energy</h3><p>Site checks and access control for substations, yards and remote infrastructure.</p><a href="/sectors/utilities-energy/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
-        <figure class="sector-slide"><img src="images/sectors/construction.jpg" alt="Mamba officer guarding a fenced site perimeter" loading="lazy" style="object-position:center 20%"><figcaption><span class="sector-num">03 / 08</span><h3>Construction</h3><p>After-hours guarding, fire watch and gate control that protect equipment and keep projects on schedule.</p><a href="/sectors/construction/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/sectors/construction-site.jpg" alt="Three Mamba Security officers in front of a construction site trailer" loading="lazy" style="object-position:center 30%"><figcaption><span class="sector-num">03 / 08</span><h3>Construction</h3><p>After-hours guarding, fire watch and gate control that protect equipment and keep projects on schedule.</p><a href="/sectors/construction/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
         <figure class="sector-slide"><img src="images/sectors/logistics.jpg" alt="Mamba officer at a warehouse yard gate" loading="lazy" style="object-position:center 25%"><figcaption><span class="sector-num">04 / 08</span><h3>Logistics</h3><p>Gatehouse, yard and warehouse coverage to keep goods and vehicles moving safely.</p><a href="/sectors/logistics/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
         <figure class="sector-slide"><img src="images/sectors/retail-plazas.jpg" alt="Mamba Security team outside a plaza storefront" loading="lazy"><figcaption><span class="sector-num">05 / 08</span><h3>Retail plazas</h3><p>A visible, friendly presence that deters theft and keeps shoppers and tenants at ease.</p><a href="/sectors/retail-plazas/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
         <figure class="sector-slide"><img src="images/sectors/restoration-insurance.jpg" alt="Mamba officer securing a residential property at dusk" loading="lazy" style="object-position:center 30%"><figcaption><span class="sector-num">06 / 08</span><h3>Restoration &amp; insurance</h3><p>Rapid site securing after fire, flood or break-ins, so properties stay protected while work is done.</p><a href="/sectors/restoration-insurance/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
@@ -1349,7 +1349,12 @@ html,body{overflow-x:clip}
     }, ms);
   };
   const stopSectors = () => { clearTimeout(sectorTimer); sectorTimer = null; sectorsEl.classList.remove('is-auto', 'is-paused'); };
-  sectorTabs.forEach((t, i) => t.addEventListener('click', () => { stopSectors(); showSector(i); }));
+  sectorTabs.forEach((t, i) => {
+    t.addEventListener('click', () => { stopSectors(); showSector(i); });
+    // hover (mouse only) swaps the image too; keyboard focus does the same
+    t.addEventListener('mouseenter', () => { if (i !== sectorIdx) { stopSectors(); showSector(i); } else stopSectors(); });
+    t.addEventListener('focus', () => { if (i !== sectorIdx) { stopSectors(); showSector(i); } });
+  });
   sectorsEl.addEventListener('mouseenter', () => {
     if (!sectorTimer) return;
     clearTimeout(sectorTimer); sectorLeft -= Date.now() - sectorStart;
