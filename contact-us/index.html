@@ -517,10 +517,23 @@ h3{font-size:17px;font-weight:700}
 .crumbs a:hover{color:#fff}
 .crumbs [aria-current]{color:#fff}
 .dark .eyebrow{color:#ff5a5f}
-.ct-hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(180deg,rgba(17,18,20,.78) 0%,rgba(17,18,20,.92) 100%),url("../images/contact/hero.jpg") center/cover,var(--ink)}
+/* contact hero: full viewport (minus topbar + sticky header), text left, photo right */
+.ct-hero{position:relative;display:flex;flex-direction:column;min-height:calc(100vh - 130px);min-height:calc(100svh - 130px);color:#fff;overflow:hidden;background:radial-gradient(ellipse 55% 65% at 50% 50%,rgba(17,18,20,.92) 0%,rgba(17,18,20,.72) 100%),linear-gradient(0deg,rgba(17,18,20,.7) 0%,rgba(17,18,20,0) 35%),url("../images/contact/hero.jpg") center 30%/cover,var(--ink)}
 .ct-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--red)}
+.ct-hero > .wrap{flex:1;display:flex;flex-direction:column;width:100%}
 .ct-hero .crumbs{padding-top:28px}
-.ct-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:72px;align-items:end;padding:48px 0 88px}
+.ct-hero-grid{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 0 72px}
+.ct-hero-text{max-width:720px}
+.ct-hero-text p{max-width:540px;margin-left:auto;margin-right:auto}
+.ct-hero-text .ct-phone-top{display:block;margin:36px 0 0;font-size:clamp(36px,4.4vw,60px)}
+.ct-hero-text .ct-phone-top small{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;color:#c9cbd0}
+.ct-phone-top small i{width:8px;height:8px;border-radius:50%;background:#25D366;box-shadow:0 0 0 3px rgba(37,211,102,.25)}
+.ct-phone-top span{display:inline-flex;align-items:center}
+.ct-hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+.ct-hero-actions .call-ico{width:16px;height:16px}
+.ct-hero-facts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8d9097}
+.ct-hero-facts li{display:inline-flex;align-items:center;gap:8px}
+.ct-hero-facts li::before{content:"";width:6px;height:2px;background:var(--red)}
 .ct-hero h1{color:#fff;font-family:"Barlow Condensed","Inter",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0;line-height:.98;font-size:clamp(46px,6.4vw,84px)}
 .ct-hero h1 span{display:block;color:var(--red)}
 .ct-hero-text p{margin-top:20px;max-width:620px;color:#c9cbd0;font-size:16.5px}
@@ -563,7 +576,9 @@ h3{font-size:17px;font-weight:700}
 .ct-channel .link-arrow{display:flex;margin-top:8px}
 .ct-form .field input,.ct-form .field select,.ct-form .field textarea{font-family:inherit}
 @media (max-width:1024px){
-  .ct-hero-grid{grid-template-columns:1fr;gap:40px;padding:40px 0 64px}
+  .ct-hero{min-height:calc(100svh - 70px)}
+  .ct-hero-grid{padding:32px 0 56px}
+  .ct-hero-text .ct-phone-top{font-size:clamp(30px,9vw,40px)}
   .ct-grid{grid-template-columns:1fr;gap:48px}
   .ct-info{position:static}
 }
@@ -774,19 +789,16 @@ html,body{overflow-x:clip}
       <div class="ct-hero-text">
         <span class="eyebrow">Contact Mamba Security</span>
         <h1>Get in touch <span>with us.</span></h1>
-        <a class="ct-phone-top" href="tel:+16723379111" aria-label="Call 24/7 dispatch: 672-337-9111"><small>24/7 dispatch &amp; emergency line</small><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>672-337-9111</a>
-        <p>Whether you need emergency fire watch, wildfire checkpoint security, event staff or long-term site security anywhere in BC, Mamba Security is ready to deploy. Tell us about your site and we will put together a plan.</p>
-        <p>Our team is available 24/7 for consultations, risk assessments and rapid security deployments.</p>
-      </div>
-      <aside class="ct-dispatch" aria-labelledby="dispatch-title">
-        <small id="dispatch-title">Urgent? Call now</small>
-        <p>If you have an urgent security breach or need guards today, call our dispatch centre. We answer 24/7.</p>
-        <a class="ct-phone" href="tel:+16723379111"><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>672-337-9111</a>
-        <div class="ct-cta-row">
-          <a href="tel:+16723379111" class="btn btn-red"><svg class="call-ico" aria-hidden="true"><use href="#i-phone"/></svg>Call dispatch now</a>
-          <a href="https://wa.me/16723379111" class="btn btn-wa" target="_blank" rel="noopener"><svg class="call-ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+        <p>Emergency fire watch, wildfire checkpoints, event staff or long-term site security anywhere in BC. Tell us about your site and we will put together a plan.</p>
+        <a class="ct-phone-top" href="tel:+16723379111" aria-label="Call 24/7 dispatch: 672-337-9111"><small><i aria-hidden="true"></i>24/7 dispatch &amp; emergency line</small><span><svg class="num-ico" aria-hidden="true"><use href="#i-phone"/></svg>672-337-9111</span></a>
+        <div class="ct-hero-actions">
+          <a href="#quote" class="btn btn-red">Request a quote ↓</a>
+          <a href="https://wa.me/16723379111" class="btn btn-outline" target="_blank" rel="noopener"><svg class="call-ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
         </div>
-      </aside>
+        <ul class="ct-hero-facts">
+          <li>Answered 24/7</li><li>Licensed, bonded &amp; insured</li><li>Deploying across BC</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
