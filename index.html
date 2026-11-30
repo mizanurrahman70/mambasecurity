@@ -110,7 +110,8 @@ h3{font-size:17px;font-weight:700}
 /* ---------- Hero ---------- */
 /* full-screen hero: viewport height minus the sticky header (72px) */
 .hero{position:relative;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column;text-align:center;color:#fff;overflow:hidden;
-  background:url("images/hero/hero.jpg") center/cover,#16171a}
+  --ph-size:min(800px,100vw); /* placeholder image width: logo is ~39% of it (800px = ~310px wide logo) */
+  background:url("images/hero/placeholder.png") center center/var(--ph-size) auto no-repeat,#000}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;
   background:
@@ -827,7 +828,7 @@ html,body{overflow-x:clip}
 <!-- Hero -->
 <section class="hero">
   <!-- Full-screen background video -->
-  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="images/hero/hero.jpg" aria-hidden="true">
+  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
     <source src="videos/Mamba-Security-website-Video.mp4" type="video/mp4">
   </video>
   <div class="hero-main">
