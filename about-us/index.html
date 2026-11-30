@@ -452,10 +452,10 @@ h3{font-size:17px;font-weight:700}
 .faq details p{color:var(--muted);padding:0 40px 22px 0;font-size:14.5px}
 
 /* ---------- CTA band ---------- */
-.cta-band{background:linear-gradient(90deg,#0d0d0f 0%,#1a0b0c 60%,#3a0a0d 100%);padding:56px 0;color:#fff}
+.cta-band{background:#fff;padding:56px 0;color:var(--ink);border-top:1px solid var(--line)}
 .cta-band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.cta-band h2{color:#fff}
-.cta-band p{color:#a3a6ad;margin-top:6px}
+.cta-band h2{color:var(--ink)}
+.cta-band p{color:var(--muted);margin-top:6px}
 .cta-band .actions{display:flex;gap:12px}
 
 /* ---------- Footer ---------- */
@@ -600,14 +600,15 @@ h3{font-size:17px;font-weight:700}
 .leader-role{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .cmd-front{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#c9cbd0;border-radius:var(--radius);border-top:3px solid var(--red)}
 .cmd-label{position:absolute;left:40px;top:0;transform:translateY(-50%);background:var(--red);color:#fff;padding:5px 12px;font-family:"Barlow Condensed","Inter",sans-serif;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-radius:2px}
-.cmd-chief{padding:48px 40px 40px}
+.cmd-chief{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start;padding:48px 40px 40px}
 .cmd-chief + .cmd-chief{border-left:1px solid #2a2b30}
 .cmd-id{display:flex;align-items:center;gap:20px}
-.cmd-chief .leader-mono{width:76px;height:76px;font-size:30px;background:var(--red);color:#fff}
+.cmd-chief .cmd-id{align-items:flex-start;gap:14px}
+.cmd-chief .leader-mono{width:100%;height:auto;aspect-ratio:4/5;font-size:56px;background:var(--red);color:#fff}
 .cmd-chief .leader-role{color:#ff5a5f}
-.cmd-chief .cmd-n{color:#8d9097;padding-top:0}
+.cmd-chief .cmd-n{color:#8d9097;padding-top:3px}
 .cmd-chief h3{color:#fff;font-size:30px;margin-top:4px}
-.cmd-record{display:flex;align-items:center;gap:16px;margin-top:28px;padding:16px 0;border-top:1px solid #2a2b30;border-bottom:1px solid #2a2b30}
+.cmd-record{display:flex;align-items:center;gap:16px;margin-top:22px;padding:16px 0;border-top:1px solid #2a2b30;border-bottom:1px solid #2a2b30}
 .cmd-record strong{font-family:"Barlow Condensed","Inter",sans-serif;font-size:64px;font-weight:700;line-height:.85;color:#fff}
 .cmd-record span{font-size:14px;color:#a3a6ad;max-width:240px}
 .cmd-chief ul{margin-top:22px}
@@ -617,7 +618,9 @@ h3{font-size:17px;font-weight:700}
 .cmd-group-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-family:"Barlow Condensed","Inter",sans-serif;font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .cmd-group-title span{font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--muted)}
 .cmd-group ol{border-left:3px solid var(--red);padding-left:24px}
-.cmd-row{display:grid;grid-template-columns:28px 52px 1fr;gap:18px;align-items:start;padding:22px 0;border-bottom:1px dashed var(--line)}
+.cmd-row{display:grid;grid-template-columns:28px 104px minmax(0,1fr);gap:22px;align-items:start;padding:22px 0;border-bottom:1px dashed var(--line)}
+.cmd-row .leader-mono{width:104px;height:130px;font-size:30px}
+.cmd-row .cmd-n{padding-top:6px}
 .cmd-row:last-child{border-bottom:0}
 .cmd-n{font-family:"Barlow Condensed","Inter",sans-serif;font-size:14px;font-weight:600;color:var(--muted);padding-top:2px}
 .cmd-row h4{font-size:19px;margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -625,6 +628,8 @@ h3{font-size:17px;font-weight:700}
 .cmd-certs{display:flex;gap:6px}
 .cmd-row:hover .cmd-n{color:var(--red)}
 .cmd-cert{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);padding:2px 7px;border-radius:2px}
+.leader-mono img{transition:transform .3s ease}
+.cmd-row:hover .leader-mono img{transform:scale(1.04)}
 /* partners */
 .ab-partners .section-head h2{color:#fff}
 .ab-partners .lead{color:#a3a6ad;max-width:640px}
@@ -652,16 +657,16 @@ h3{font-size:17px;font-weight:700}
   .ab-nations{grid-template-columns:1fr 1fr}
   .cmd-head{grid-template-columns:1fr;gap:24px}
   .cmd-roster{gap:40px}
+  .cmd-front,.cmd-roster{grid-template-columns:1fr}
+  .cmd-chief + .cmd-chief{border-left:0;border-top:1px solid #2a2b30}
   .ab-nations .nation:last-child{grid-column:1/-1}
 }
 @media (max-width:860px){
-  .cmd-front,.cmd-roster{grid-template-columns:1fr}
   .zz-row,.zz-flip{grid-template-columns:1fr;gap:28px;padding:44px 0}
   .zz-flip .zz-photo{order:0}
   .zz-photo{max-width:480px;justify-self:start}
   .zz-flip .zz-photo figcaption{left:0;right:auto;border-radius:0 var(--radius) 0 var(--radius)}
   .zz-flip .zz-photo::before{left:0;right:auto}
-  .cmd-chief + .cmd-chief{border-left:0;border-top:1px solid #2a2b30}
 }
 @media (max-width:640px){
   .ab-hero-inner{padding:48px 0 64px}
@@ -674,17 +679,16 @@ h3{font-size:17px;font-weight:700}
   .ab-why-list li{grid-template-columns:1fr;gap:6px}
   .ab-nations,.ab-lists{grid-template-columns:1fr}
   .ab-nations .nation:last-child{grid-column:auto}
-  .cmd-chief{padding:40px 24px 28px}
+  .cmd-chief{grid-template-columns:1fr;gap:24px;padding:40px 24px 28px}
   .cmd-label{left:24px}
-  .cmd-chief .leader-mono{width:60px;height:60px;font-size:24px}
-      .cmd-row{grid-template-columns:44px 1fr;gap:14px}
-  .cmd-row .cmd-n{display:none}
+  .cmd-chief .leader-mono{width:200px;font-size:44px}
+  .cmd-row{grid-template-columns:24px 84px minmax(0,1fr);gap:12px}
   .cmd-group ol{padding-left:16px}
-  .cmd-row .leader-mono{width:44px;height:44px;font-size:17px}
+  .cmd-row .leader-mono{width:84px;height:105px;font-size:24px}
   .ab-list li{flex-direction:column;gap:2px}
   .ab-list span{text-align:left}
 }
-@media (prefers-reduced-motion:reduce){.ab-why-list li,.leader-mono{transition:none}}
+@media (prefers-reduced-motion:reduce){.ab-why-list li,.leader-mono,.leader-mono img{transition:none}.cmd-row:hover .leader-mono img{transform:none}}
 
 /* ---------- Phase 1 additions ---------- */
 .m-actions{display:none;align-items:center;gap:10px}
@@ -1103,22 +1107,28 @@ html,body{overflow-x:clip}
     <div class="cmd-front">
       <span class="cmd-label">The front line</span>
       <article class="cmd-chief">
-        <div class="cmd-id"><span class="cmd-n">01</span><span class="leader-mono"><span aria-hidden="true">NG</span><img src="../images/team/n-gill.jpg" alt="Portrait of Narvir Gill" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Founder &amp; President</span><h3>Narvir Gill</h3></div></div>
-        <ul>
-          <li>Founder of Mamba Security Ltd. (est. 2022).</li>
-          <li>Event organizer for boxing and MMA, working closely with Boxing BC and the BC Athletic Commissioner.</li>
-          <li>Leads company direction, client relationships and operations.</li>
-        </ul>
+        <span class="leader-mono cmd-portrait"><span aria-hidden="true">NG</span><img src="../images/team/n-gill.jpg" alt="Portrait of Narvir Gill" loading="lazy" onerror="this.remove()"></span>
+        <div class="cmd-body">
+          <div class="cmd-id"><span class="cmd-n">01</span><div><span class="leader-role">Founder &amp; President</span><h3>Narvir Gill</h3></div></div>
+          <ul>
+            <li>Founder of Mamba Security Ltd. (est. 2022).</li>
+            <li>Event organizer for boxing and MMA, working closely with Boxing BC and the BC Athletic Commissioner.</li>
+            <li>Leads company direction, client relationships and operations.</li>
+          </ul>
+        </div>
       </article>
       <!-- [Client to confirm] Keep K. Gill on the team? If not, delete this <article>.
            Rule either way: he must NOT be called founder or co-founder anywhere on the site. -->
       <article class="cmd-chief">
-        <div class="cmd-id"><span class="cmd-n">02</span><span class="leader-mono"><span aria-hidden="true">KG</span><img src="../images/team/k-gill.jpg" alt="Portrait of K. Gill" loading="lazy" onerror="this.remove()"></span><div><!-- [Client to confirm] K. Gill full title; B. Sandhu shares "Business Relations" --><span class="leader-role">Business Relations</span><h3>K. Gill</h3></div></div>
-        <p class="cmd-record"><strong>24</strong><span>years of security service with the Correctional Service of Canada</span></p>
-        <ul>
-          <li>Artillery reservist.</li>
-          <li>World champion in MMA, K-1 Kickboxing and Muay Thai.</li>
-        </ul>
+        <span class="leader-mono cmd-portrait"><span aria-hidden="true">KG</span><img src="../images/team/k-gill.jpg" alt="Portrait of K. Gill" loading="lazy" onerror="this.remove()"></span>
+        <div class="cmd-body">
+          <div class="cmd-id"><span class="cmd-n">02</span><div><!-- [Client to confirm] K. Gill full title; B. Sandhu shares "Business Relations" --><span class="leader-role">Business Relations</span><h3>K. Gill</h3></div></div>
+          <p class="cmd-record"><strong>24</strong><span>years of security service with the Correctional Service of Canada</span></p>
+          <ul>
+            <li>Artillery reservist.</li>
+            <li>World champion in MMA, K-1 Kickboxing and Muay Thai.</li>
+          </ul>
+        </div>
       </article>
     </div>
 
@@ -1224,20 +1234,8 @@ html,body{overflow-x:clip}
     </div>
     <div class="actions">
       <a href="../index.html#quote" class="btn btn-red">Request a Quote ↗</a>
-      <a href="tel:6723379111" class="btn btn-outline">Call 24/7 ↗</a>
+      <a href="tel:6723379111" class="btn btn-dark-outline">Call 24/7 ↗</a>
     </div>
-  </div>
-</section>
-
-<!-- Careers -->
-<section class="careers-band">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Careers</span>
-      <h2>Join our team.</h2>
-      <p>We hire licensed, disciplined officers across the Fraser Valley, Metro Vancouver and the Okanagan.</p>
-    </div>
-    <a href="/careers/" class="btn btn-dark-outline">Join our team ↗</a>
   </div>
 </section>
 
