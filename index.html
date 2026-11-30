@@ -67,12 +67,9 @@ h3{font-size:17px;font-weight:700}
 .topbar strong{color:#fff;font-weight:600;letter-spacing:.08em}
 .topbar-right{display:flex;gap:18px;align-items:center}
 .topbar-right a:hover{color:#fff}
-.topbar .social{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;transition:transform .2s,filter .2s}
-.topbar .social svg{width:12px;height:12px}
-.topbar .social:hover{color:#fff;transform:translateY(-1px);filter:brightness(1.12)}
-.topbar .fb{background:#1877f2}
-.topbar .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
-.topbar .wa{background:#25d366}
+.topbar .social{display:inline-grid;place-items:center;width:22px;height:22px;color:#8A8A8A;transition:color .2s}
+.topbar .social svg{width:16px;height:16px}
+.topbar .social:hover{color:#FFFFFF}
 .topbar-right .socials-top{display:flex;gap:8px}
 .topbar .hiring{color:#fff;font-weight:600}
 
@@ -568,15 +565,15 @@ h3{font-size:17px;font-weight:700}
 <!-- Top bar -->
 <div class="topbar">
   <div class="wrap">
-    <span><strong>Now Under New Ownership &amp; Professional Management</strong> | Since 2026</span>
+    <span><strong>Est. 2022</strong> · Licensed, Bonded &amp; Insured</span>
     <div class="topbar-right">
       <a href="mailto:admin@mambasecurity.pro">admin@mambasecurity.pro</a>
       <span class="socials-top">
-        <a class="social fb" href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
-        <a class="social ig" href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
-        <a class="social wa" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+        <a class="social fb" href="https://www.facebook.com/profile.php?id=61554163899885" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+        <a class="social ig" href="https://www.instagram.com/securemamba" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a class="social wa" href="https://wa.me/16723379111" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       </span>
-      <a class="hiring" href="#">We’re hiring ↗</a>
+      <a class="hiring" href="contact.html">We’re hiring ↗</a>
     </div>
   </div>
 </div>
@@ -584,11 +581,25 @@ h3{font-size:17px;font-weight:700}
 <!-- Header -->
 <header class="header">
   <div class="wrap header-main">
-    <a href="#" class="logo" aria-label="Mamba Security home">
+    <a href="index.html" class="logo" aria-label="Mamba Security home">
       <img src="images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45">
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>
+        <li class="has-dd">
+          <a href="contact.html" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Emergency Response <svg class="chev"><use href="#i-chev"/></svg></a>
+          <div class="dd-panel">
+            <div class="wrap">
+              <div class="dd-grid">
+            <a href="contact.html"><b>Emergency Response Security</b><small>24/7 guards on short notice</small></a>
+            <a href="contact.html"><b>Rapid Response &amp; Deployment</b><small>Fast mobilization, province wide</small></a>
+            <a href="contact.html"><b>Wildfire &amp; Evacuation Response</b><small>Evacuation zone &amp; asset protection</small></a>
+            <a href="contact.html"><b>Fire Season Readiness</b><small>Get ready before the season starts</small></a>
+            <a href="contact.html"><b>Clinton Case Study</b><small>How we protected Clinton</small></a>
+              </div>
+            </div>
+          </div>
+        </li>
         <li class="has-dd">
           <a href="#services" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Services <svg class="chev"><use href="#i-chev"/></svg></a>
           <div class="dd-panel">
@@ -611,15 +622,16 @@ h3{font-size:17px;font-weight:700}
           </div>
         </li>
         <li><a href="#sectors">Sectors</a></li>
-        <li><a href="#">Event Security</a></li>
+        <li><a href="contact.html">Event Security</a></li>
         <li><a href="#areas">Areas We Serve</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="#resources">Resources</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="header-cta">
       <a href="#quote" class="btn btn-outline">Request a Quote ↗</a>
-      <a href="tel:6723379111" class="btn btn-red"><svg class="call-ico" aria-hidden="true"><use href="#i-phone"/></svg><span>672-337-9111</span></a>
+      <a href="tel:+16723379111" class="btn btn-red"><svg class="call-ico" aria-hidden="true"><use href="#i-phone"/></svg><span>24/7 Emergency</span></a>
     </div>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
@@ -1226,12 +1238,12 @@ h3{font-size:17px;font-weight:700}
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="brand">
-      <a href="#" class="logo"><img src="images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45"></a>
+      <a href="index.html" class="logo"><img src="images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45"></a>
       <p><strong>Local presence. Provincial coverage.</strong>2722 Allwood St<br>Abbotsford, BC V2T 1X9<br><a href="tel:6723379111">672-337-9111</a><br><a href="mailto:admin@mambasecurity.pro">admin@mambasecurity.pro</a></p>
       <div class="socials">
-        <a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
-        <a href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61554163899885" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+        <a href="https://www.instagram.com/securemamba" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://wa.me/16723379111" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       </div>
       <a href="#" class="link-arrow">Review us on Google ↗</a>
     </div>
@@ -1272,7 +1284,7 @@ h3{font-size:17px;font-weight:700}
   <div class="footer-bottom">
     <div class="wrap">
       <span>© 2026 Mamba Security Ltd. All rights reserved.</span>
-      <nav><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Accessibility</a></nav>
+      <nav><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></nav>
     </div>
   </div>
 </footer>
@@ -1350,17 +1362,6 @@ h3{font-size:17px;font-weight:700}
     });
   });
 
-  // Services dropdown (tap on mobile)
-  const dd = document.querySelector('.has-dd');
-  const ddToggle = dd.querySelector('.dd-toggle');
-  ddToggle.addEventListener('click', e => {
-    if (window.matchMedia('(max-width:860px)').matches) {
-      e.preventDefault();
-      ddToggle.setAttribute('aria-expanded', dd.classList.toggle('open'));
-    }
-  });
-  dd.querySelectorAll('.dd-grid a').forEach(a => a.addEventListener('click', () => { dd.classList.remove('open'); dd.blur(); }));
-
   // Coverage tabs: switch region panel and highlight its radar ring
   const covTabs = document.querySelectorAll('.cov-tab');
   covTabs.forEach(tab => tab.addEventListener('click', () => {
@@ -1369,5 +1370,6 @@ h3{font-size:17px;font-weight:700}
     document.querySelectorAll('.cov-ring').forEach(r => r.classList.toggle('is-active', r.dataset.ring === tab.dataset.ring));
   }));
 </script>
+<script>document.querySelectorAll('.has-dd').forEach(dd=>{const t=dd.querySelector('.dd-toggle');t.addEventListener('click',e=>{if(matchMedia('(max-width:860px)').matches){e.preventDefault();const o=dd.classList.toggle('open');t.setAttribute('aria-expanded',o)}});dd.querySelectorAll('.dd-grid a').forEach(a=>a.addEventListener('click',()=>dd.classList.remove('open')))});</script>
 </body>
 </html>
