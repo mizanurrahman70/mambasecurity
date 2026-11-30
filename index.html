@@ -120,7 +120,8 @@ h3{font-size:17px;font-weight:700}
     linear-gradient(120deg,rgba(215,20,26,.28) 0%,rgba(0,0,0,0) 55%)}
 .hero .welcome{font-family:"Barlow Condensed","Inter",sans-serif;font-size:clamp(14px,1.6vw,18px);font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#fff;margin-bottom:6px}
 .hero h1{font-family:"Barlow Condensed","Inter",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:1;font-size:clamp(52px,10vw,128px)}
-.hero h1.hero-rotator{font-size:clamp(36px,6.4vw,84px);line-height:1.04;max-width:16ch;min-height:2.08em;display:flex;align-items:center;justify-content:center}
+.hero h1.hero-rotator{font-size:clamp(28px,5.4vw,76px);line-height:1.04;max-width:none;width:100%;min-height:2.08em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.hero .eyebrow{margin-bottom:18px}
 .hero .rot{display:block;transition:opacity .45s ease}
 .hero .rot.is-out{opacity:0}
 @media (max-width:767px){.scroll-down{display:none}}
@@ -136,7 +137,7 @@ h3{font-size:17px;font-weight:700}
 .hero-main{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;padding:40px 0 90px}
 .hero-main > .wrap{width:100%}
 .hero-top{position:absolute;top:18px;left:0;right:0;padding:0 max(24px,calc((100vw - var(--wrap))/2 + 24px));display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.12em;font-weight:600;color:#c8cacf}
-.hero-inner{padding:0;max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.hero-inner{padding:0;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
 .hero .eyebrow::after{content:"";width:18px;height:2px;background:var(--red)}
 .hero-actions{justify-content:center}
 @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
@@ -810,7 +811,7 @@ html,body{overflow-x:clip}
     </div>
     <div class="wrap">
       <div class="hero-inner">
-        <span class="welcome">Mamba Security</span>
+        <span class="eyebrow">Mamba Security</span>
         <h1 class="hero-rotator"><span class="rot" id="heroRot" aria-live="polite">24/7 Emergency &amp; Wildfire Response</span></h1>
         <p class="tagline">Integrity . Discipline . Reliability</p>
         <div class="hero-actions">
