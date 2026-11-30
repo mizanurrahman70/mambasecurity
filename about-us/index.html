@@ -112,7 +112,7 @@ h3{font-size:17px;font-weight:700}
 /* ---------- Hero ---------- */
 /* full-screen hero: viewport height minus the sticky header (72px) */
 .hero{position:relative;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column;text-align:center;color:#fff;overflow:hidden;
-  background:url("images/hero/hero.jpg") center/cover,#16171a}
+  background:url("../images/hero/hero.jpg") center/cover,#16171a}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;
   background:
@@ -255,7 +255,7 @@ h3{font-size:17px;font-weight:700}
 .case-stats{display:flex;gap:48px;margin:30px 0 34px}
 .case-stats b{display:block;color:#fff;font-size:40px;font-weight:800;line-height:1}
 .case-stats span{font-size:11px;letter-spacing:.12em;font-weight:600;color:#8d9097}
-.case-img{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%),url("images/case-study/community-team.png") center 35%/cover,radial-gradient(circle at 60% 45%,#5a0c0f 0%,#1a0507 45%,#0b0b0c 75%)}
+.case-img{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%),url("../images/case-study/community-team.png") center 35%/cover,radial-gradient(circle at 60% 45%,#5a0c0f 0%,#1a0507 45%,#0b0b0c 75%)}
 .case-img .caption{position:absolute;left:28px;bottom:24px;font-size:11px;letter-spacing:.14em;font-weight:600;color:#fff}
 
 /* ---------- Why / How ---------- */
@@ -520,7 +520,7 @@ h3{font-size:17px;font-weight:700}
 /* ---------- About page ---------- */
 .nav a[aria-current="page"]{color:#fff;background:#202126}
 /* hero */
-.ab-hero{position:relative;background:linear-gradient(180deg,rgba(17,18,20,.72) 0%,rgba(17,18,20,.88) 70%,#0a0a0b 100%),url("images/about/hero-team.jpg") center 30%/cover,var(--ink);color:#fff;text-align:center;overflow:hidden}
+.ab-hero{position:relative;background:linear-gradient(180deg,rgba(17,18,20,.72) 0%,rgba(17,18,20,.88) 70%,#0a0a0b 100%),url("../images/about/hero-team.jpg") center 30%/cover,var(--ink);color:#fff;text-align:center;overflow:hidden}
 .ab-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--red)}
 .crumbs{display:flex;justify-content:center;gap:10px;padding-top:28px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8d9097}
 .crumbs a:hover{color:#fff}
@@ -754,7 +754,53 @@ html,body{overflow-x:clip}
 }
 @media (max-width:767px){.scroll-down{display:none}}
 @media (max-width:640px){.stat:nth-child(2n){border-right:0;margin-right:0}}
+/* ---------- Phase 3 additions ---------- */
+/* in-page anchors land below the sticky header */
+#leadership,#partners{scroll-margin-top:96px}
+@media (max-width:480px){#leadership,#partners{scroll-margin-top:80px}}
+/* credentials row under the hero stats */
+.ab-cred-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;padding:16px 0 18px;border-top:1px solid #232327;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c9cbd0}
+.ab-cred-row li::before{content:"✓";color:var(--red);font-weight:700;margin-right:8px}
+/* First Nations: single unnamed block */
+.ab-fn{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:40px;align-items:start;background:var(--ink-2);border:1px solid #2a2b30;border-top:3px solid var(--red);border-radius:var(--radius);padding:36px 40px}
+.ab-fn h3{color:#fff;font-size:22px;margin-top:8px}
+.ab-fn p{color:#c9cbd0;font-size:16px;line-height:1.6}
+.ab-fn .nation-since{display:block;margin-top:18px;padding-top:0;border-top:0}
+/* municipal block */
+.ab-list .ab-list-note{display:block;padding:13px 0;border-bottom:1px solid #2a2b30;color:#a3a6ad;font-size:14px}
+.ab-list .ab-list-note b{display:block;margin-bottom:4px}
+.ab-list .ab-case{display:block;padding:13px 0 0;font-size:14px}
+.ab-list .ab-case b{display:block;margin-bottom:4px}
+.ab-list .ab-case span{text-align:left}
+.ab-list .ab-case .link-arrow{color:#ff5a5f;margin-top:8px}
+/* careers band */
+.careers-band{background:var(--bg-soft);border-top:1px solid var(--line);padding:44px 0}
+.careers-band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.careers-band h2{font-size:clamp(24px,2.6vw,32px)}
+.careers-band p{color:var(--muted);margin-top:6px;max-width:560px}
+@media (max-width:860px){.ab-fn{grid-template-columns:1fr;gap:16px;padding:28px 24px}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "name": "Narvir Gill",
+ "jobTitle": "Founder & President",
+ "worksFor": {
+  "@type": "Organization",
+  "name": "Mamba Security Ltd.",
+  "foundingDate": "2022",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "2722 Allwood St",
+   "addressLocality": "Abbotsford",
+   "addressRegion": "BC",
+   "postalCode": "V2T 1X9",
+   "addressCountry": "CA"
+  }
+ }
+}
+</script>
 </head>
 <body>
 
@@ -793,7 +839,7 @@ html,body{overflow-x:clip}
         <a class="social ig" href="https://www.instagram.com/securemamba" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
         <a class="social wa" href="https://wa.me/16723379111" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       </span>
-      <a class="hiring" href="contact.html">We’re hiring ↗</a>
+      <a class="hiring" href="../contact.html">We’re hiring ↗</a>
     </div>
   </div>
 </div>
@@ -801,8 +847,8 @@ html,body{overflow-x:clip}
 <!-- Header -->
 <header class="header">
   <div class="wrap header-main">
-    <a href="index.html" class="logo" aria-label="Mamba Security home">
-      <img src="images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45">
+    <a href="../index.html" class="logo" aria-label="Mamba Security home">
+      <img src="../images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45">
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>
@@ -821,7 +867,7 @@ html,body{overflow-x:clip}
           </div>
         </li>
         <li class="has-dd">
-          <a href="index.html#services" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Services <svg class="chev"><use href="#i-chev"/></svg></a>
+          <a href="../index.html#services" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Services <svg class="chev"><use href="#i-chev"/></svg></a>
           <div class="dd-panel">
             <div class="wrap">
               <div class="dd-grid">
@@ -843,7 +889,7 @@ html,body{overflow-x:clip}
           </div>
         </li>
         <li class="has-dd">
-          <a href="index.html#sectors" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Sectors <svg class="chev"><use href="#i-chev"/></svg></a>
+          <a href="../index.html#sectors" class="dd-toggle" aria-haspopup="true" aria-expanded="false">Sectors <svg class="chev"><use href="#i-chev"/></svg></a>
           <div class="dd-panel">
             <div class="wrap">
               <div class="dd-grid">
@@ -859,14 +905,14 @@ html,body{overflow-x:clip}
           </div>
         </li>
         <li><a href="/event-security/">Event Security</a></li>
-        <li><a href="index.html#areas">Areas We Serve</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
-        <li><a href="index.html#resources">Resources</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="../index.html#areas">Areas We Serve</a></li>
+        <li><a href="index.html" aria-current="page">About</a></li>
+        <li><a href="../index.html#resources">Resources</a></li>
+        <li><a href="../contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="header-cta">
-      <a href="index.html#quote" class="btn btn-outline">Request a Quote ↗</a>
+      <a href="../index.html#quote" class="btn btn-outline">Request a Quote ↗</a>
       <a href="tel:+16723379111" class="btn btn-red"><svg class="call-ico" aria-hidden="true"><use href="#i-phone"/></svg><span>24/7 Emergency</span></a>
     </div>
     <div class="m-actions">
@@ -881,14 +927,14 @@ html,body{overflow-x:clip}
 <!-- About hero -->
 <section class="ab-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">About us</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span aria-current="page">About us</span></nav>
     <div class="ab-hero-inner">
       <span class="eyebrow">About Mamba Security</span>
       <h1>Disciplined. Respectful.<br><span>Reliable.</span></h1>
       <p>A British Columbia security company protecting First Nations communities, municipal governments and businesses across the province since 2022.</p>
       <div class="ab-hero-actions">
-        <a href="index.html#quote" class="btn btn-red">Request a Quote ↗</a>
-        <a href="#leadership" class="btn btn-outline">Meet the team ↗</a>
+        <a href="../index.html#quote" class="btn btn-red">Request a Quote ↗</a>
+        <a href="#leadership" class="btn btn-outline">Meet the team ↓</a>
       </div>
     </div>
   </div>
@@ -901,6 +947,12 @@ html,body{overflow-x:clip}
         <div><dt>150<em>+</em></dt><dd>On standby, event security</dd></div>
         <div><dt>12<em>+</em></dt><dd>Fleet vehicles</dd></div>
       </dl>
+      <ul class="ab-cred-row" aria-label="Credentials">
+        <li>BC Security Licence</li>
+        <li>$5M Liability</li>
+        <li>Bonded</li>
+        <li>WorkSafeBC Registered (0 claims)</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -915,7 +967,7 @@ html,body{overflow-x:clip}
     </div>
     <div class="ab-story-grid">
       <figure class="ab-story-photo">
-        <img src="images/about/who-we-are.jpg" alt="Three Mamba Security officers on site" loading="lazy">
+        <img src="../images/about/who-we-are.jpg" alt="Three Mamba Security officers on site" loading="lazy">
         <figcaption><b>Since 2022</b><span>2722 Allwood St, Abbotsford</span></figcaption>
       </figure>
       <div class="ab-story-text">
@@ -973,7 +1025,7 @@ html,body{overflow-x:clip}
 
     <article class="zz-row">
       <figure class="zz-photo is-tall">
-        <img src="images/about/how-we-work-coverage.jpg" alt="Mamba Security officer in high-visibility uniform standing guard outside a residence" loading="lazy">
+        <img src="../images/about/how-we-work-coverage.jpg" alt="Mamba Security officer in high-visibility uniform standing guard outside a residence" loading="lazy">
         <figcaption>Mamba officer in hi-vis</figcaption>
       </figure>
       <div class="zz-text">
@@ -988,13 +1040,13 @@ html,body{overflow-x:clip}
         <ul class="ab-env">
           <li>Kelowna</li><li>Kamloops</li><li>Prince George</li>
         </ul>
-        <a href="index.html#areas" class="link-arrow">See all areas we serve ↗</a>
+        <a href="/areas-we-serve/" class="link-arrow">See all areas we serve ↗</a>
       </div>
     </article>
 
     <article class="zz-row zz-flip">
       <figure class="zz-photo">
-        <img src="images/about/how-we-work-industries.jpg" alt="Two Mamba Security officers watching a crowd from the side of a concert stage" loading="lazy">
+        <img src="../images/about/how-we-work-industries.jpg" alt="Two Mamba Security officers watching a crowd from the side of a concert stage" loading="lazy">
         <figcaption>Event security, stage side</figcaption>
       </figure>
       <div class="zz-text">
@@ -1009,13 +1061,13 @@ html,body{overflow-x:clip}
           <li>Retail plazas</li>
           <li>Restoration &amp; insurance</li>
         </ul>
-        <a href="index.html#sectors" class="link-arrow">Explore sectors ↗</a>
+        <a href="../index.html#sectors" class="link-arrow">Explore sectors ↗</a>
       </div>
     </article>
 
     <article class="zz-row">
       <figure class="zz-photo is-tall">
-        <img src="images/about/how-we-work-values.jpg" alt="Four Mamba Security officers in tactical vests standing together outside a building" loading="lazy">
+        <img src="../images/about/how-we-work-values.jpg" alt="Four Mamba Security officers in tactical vests standing together outside a building" loading="lazy">
         <figcaption>Mamba field team</figcaption>
       </figure>
       <div class="zz-text">
@@ -1048,15 +1100,17 @@ html,body{overflow-x:clip}
     <div class="cmd-front">
       <span class="cmd-label">The front line</span>
       <article class="cmd-chief">
-        <div class="cmd-id"><span class="cmd-n">01</span><span class="leader-mono"><span aria-hidden="true">NG</span><img src="images/team/n-gill.svg" alt="Portrait of N. Gill" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">President &amp; Owner</span><h3>N. Gill</h3></div></div>
+        <div class="cmd-id"><span class="cmd-n">01</span><span class="leader-mono"><span aria-hidden="true">NG</span><img src="../images/team/n-gill.svg" alt="Portrait of Narvir Gill" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Founder &amp; President</span><h3>Narvir Gill</h3></div></div>
         <ul>
-          <li>Owner and founder of Mamba Security Ltd.</li>
+          <li>Founder of Mamba Security Ltd. (est. 2022).</li>
           <li>Event organizer for boxing and MMA, working closely with Boxing BC and the BC Athletic Commissioner.</li>
           <li>Leads company direction, client relationships and operations.</li>
         </ul>
       </article>
+      <!-- [Client to confirm] Keep K. Gill on the team? If not, delete this <article>.
+           Rule either way: he must NOT be called founder or co-founder anywhere on the site. -->
       <article class="cmd-chief">
-        <div class="cmd-id"><span class="cmd-n">02</span><span class="leader-mono"><span aria-hidden="true">KG</span><img src="images/team/k-gill.svg" alt="Portrait of K. Gill" loading="lazy" onerror="this.remove()"></span><div><!-- [Client to confirm] K. Gill full title; B. Sandhu shares "Business Relations" --><span class="leader-role">Business Relations</span><h3>K. Gill</h3></div></div>
+        <div class="cmd-id"><span class="cmd-n">02</span><span class="leader-mono"><span aria-hidden="true">KG</span><img src="../images/team/k-gill.svg" alt="Portrait of K. Gill" loading="lazy" onerror="this.remove()"></span><div><!-- [Client to confirm] K. Gill full title; B. Sandhu shares "Business Relations" --><span class="leader-role">Business Relations</span><h3>K. Gill</h3></div></div>
         <p class="cmd-record"><strong>24</strong><span>years of security service with the Correctional Service of Canada</span></p>
         <ul>
           <li>Artillery reservist.</li>
@@ -1069,16 +1123,16 @@ html,body{overflow-x:clip}
       <div class="cmd-group">
         <h3 class="cmd-group-title">Head office <span>Abbotsford</span></h3>
         <ol>
-          <li class="cmd-row"><span class="cmd-n">03</span><span class="leader-mono"><span aria-hidden="true">PB</span><img src="images/team/p-bariana.svg" alt="Portrait of P. Bariana" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Head of Operations</span><h4>P. Bariana</h4><p>Oversees day-to-day security operations across all deployments, with responsibility for field supervision standards and operational execution.</p></div></li>
-          <li class="cmd-row"><span class="cmd-n">04</span><span class="leader-mono"><span aria-hidden="true">BS</span><img src="images/team/b-sandhu.svg" alt="Portrait of B. Sandhu" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Business Relations</span><h4>B. Sandhu</h4><p>Supports business relations and client development for Mamba Security.</p></div></li>
-          <li class="cmd-row"><span class="cmd-n">05</span><span class="leader-mono"><span aria-hidden="true">HK</span><img src="images/team/h-kaur.svg" alt="Portrait of H. Kaur" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Scheduling &amp; Workforce</span><h4>H. Kaur</h4><p class="cmd-certs"><span class="cmd-cert">AST</span><span class="cmd-cert">OFA Level 2</span></p><p>Manages scheduling, shift allocation and deployment logistics, plus real-time attendance tracking and event-day coordination.</p></div></li>
+          <li class="cmd-row"><span class="cmd-n">03</span><span class="leader-mono"><span aria-hidden="true">PB</span><img src="../images/team/p-bariana.svg" alt="Portrait of P. Bariana" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Head of Operations</span><h4>P. Bariana</h4><p>Oversees day-to-day security operations across all deployments, with responsibility for field supervision standards and operational execution.</p></div></li>
+          <li class="cmd-row"><span class="cmd-n">04</span><span class="leader-mono"><span aria-hidden="true">BS</span><img src="../images/team/b-sandhu.svg" alt="Portrait of B. Sandhu" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Business Relations</span><h4>B. Sandhu</h4><p>Supports business relations and client development for Mamba Security.</p></div></li>
+          <li class="cmd-row"><span class="cmd-n">05</span><span class="leader-mono"><span aria-hidden="true">HK</span><img src="../images/team/h-kaur.svg" alt="Portrait of H. Kaur" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Scheduling &amp; Workforce Coordinator</span><h4>H. Kaur</h4><p class="cmd-certs"><span class="cmd-cert">AST</span><span class="cmd-cert">OFA Level 2</span></p><p>Manages scheduling, shift allocation and deployment logistics, plus real-time attendance tracking and event-day coordination.</p></div></li>
         </ol>
       </div>
       <div class="cmd-group">
         <h3 class="cmd-group-title">Okanagan <span>Regional team</span></h3>
         <ol>
-          <li class="cmd-row"><span class="cmd-n">06</span><span class="leader-mono"><span aria-hidden="true">JB</span><img src="images/team/j-brar.svg" alt="Portrait of J. Brar" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Okanagan Regional Manager</span><h4>J. Brar</h4><p>Manages Mamba Security operations across the Okanagan region.</p></div></li>
-          <li class="cmd-row"><span class="cmd-n">07</span><span class="leader-mono"><span aria-hidden="true">JI</span><img src="images/team/j-irving.svg" alt="Portrait of J. Irving" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Site Supervisor, Okanagan</span><h4>J. Irving</h4><p>Strong background in building materials and construction sales. Former site supervisor with Stonewater Homes and a current contractor business owner.</p></div></li>
+          <li class="cmd-row"><span class="cmd-n">06</span><span class="leader-mono"><span aria-hidden="true">JB</span><img src="../images/team/j-brar.svg" alt="Portrait of J. Brar" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Okanagan Regional Manager</span><h4>J. Brar</h4><p>Manages Mamba Security operations across the Okanagan region.</p></div></li>
+          <li class="cmd-row"><span class="cmd-n">07</span><span class="leader-mono"><span aria-hidden="true">JI</span><img src="../images/team/j-irving.svg" alt="Portrait of J. Irving" loading="lazy" onerror="this.remove()"></span><div><span class="leader-role">Site Supervisor, Okanagan</span><h4>J. Irving</h4><p>Strong background in building materials and construction sales. Former site supervisor with Stonewater Homes and a current contractor business owner.</p></div></li>
         </ol>
       </div>
     </div>
@@ -1086,7 +1140,7 @@ html,body{overflow-x:clip}
 </section>
 
 <!-- Partnerships -->
-<section class="section dark ab-partners">
+<section class="section dark ab-partners" id="partners">
   <div class="wrap">
     <div class="section-head center">
       <span class="eyebrow">Proud to serve</span>
@@ -1094,6 +1148,24 @@ html,body{overflow-x:clip}
       <p class="lead">The communities we work with are not accounts on a client list. Since 2022, our officers have been on the ground every day, working 12-hour shifts as part of daily life.</p>
     </div>
 
+    <!-- First Nations: unnamed block (default, shown until written permission to name communities) -->
+    <article class="ab-fn" id="fn-unnamed">
+      <div>
+        <span class="nation-tag">First Nations communities</span>
+        <h3>Daily on-site security since 2022</h3>
+      </div>
+      <div>
+        <p>Since 2022 we have provided daily on-site security for First Nations communities in the Fraser Valley and Lower Mainland, including a joint venture partnership, community patrols, retail and cannabis store security, and cultural events.</p>
+        <span class="nation-since">Fraser Valley &amp; Lower Mainland</span>
+      </div>
+    </article>
+
+    <!-- HIDDEN FLAG: named First Nations cards.
+         <template> content is not rendered and not read as page content.
+         To switch on once the client confirms WRITTEN permission from each Nation:
+         set SHOW_NAMED_NATIONS = true in the script at the bottom of this page.
+         Better long term: paste the cards in place of #fn-unnamed and delete this template. -->
+    <template id="fn-named">
     <div class="ab-nations">
       <article class="nation">
         <span class="nation-tag">Joint venture partner</span>
@@ -1117,17 +1189,13 @@ html,body{overflow-x:clip}
         <span class="nation-since">Daily coverage since 2022</span>
       </article>
     </div>
+    </template>
 
     <div class="ab-lists">
       <div class="ab-list">
         <h3>Municipal governments</h3>
-        <ul>
-          <li><b>City of Richmond</b><span>Event security</span></li>
-          <li><b>City of Kelowna</b><span>Event security</span></li>
-          <li><b>City of Kamloops</b><span>Event security</span></li>
-          <li><b>City of Abbotsford</b><span>Event security</span></li>
-          <li><b>Village of Clinton</b><span>Fire watch &amp; evacuation support</span></li>
-        </ul>
+        <p class="ab-list-note"><b>Municipal festivals and events</b>We have delivered festival and multi-week event security for municipalities across BC.</p>
+        <p class="ab-case"><b>Case study: Village of Clinton</b><span>Fire watch &amp; evacuation support</span><br><a href="/emergency-response/clinton-case-study/" class="link-arrow">Read the Clinton case study ↗</a></p>
       </div>
       <div class="ab-list">
         <h3>Corporate &amp; commercial partners</h3>
@@ -1152,9 +1220,21 @@ html,body{overflow-x:clip}
       <p>Day-to-day site security, event protection or rapid emergency response. Prepared, and accountable start to finish.</p>
     </div>
     <div class="actions">
-      <a href="index.html#quote" class="btn btn-red">Request a Quote ↗</a>
+      <a href="../index.html#quote" class="btn btn-red">Request a Quote ↗</a>
       <a href="tel:6723379111" class="btn btn-outline">Call 24/7 ↗</a>
     </div>
+  </div>
+</section>
+
+<!-- Careers -->
+<section class="careers-band">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Careers</span>
+      <h2>Join our team.</h2>
+      <p>We hire licensed, disciplined officers across the Fraser Valley, Metro Vancouver and the Okanagan.</p>
+    </div>
+    <a href="/careers/" class="btn btn-dark-outline">Join our team ↗</a>
   </div>
 </section>
 
@@ -1163,7 +1243,7 @@ html,body{overflow-x:clip}
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="brand">
-      <a href="index.html" class="logo"><img src="images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45"></a>
+      <a href="../index.html" class="logo"><img src="../images/brand/logo-transparent.png" alt="Mamba Security" width="250" height="45"></a>
       <p><strong>Local presence. Provincial coverage.</strong>2722 Allwood St<br>Abbotsford, BC V2T 1X9<br><a href="tel:6723379111">672-337-9111</a><br><a href="mailto:admin@mambasecurity.pro">admin@mambasecurity.pro</a></p>
       <div class="socials">
         <a href="https://www.facebook.com/profile.php?id=61554163899885" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
@@ -1180,7 +1260,7 @@ html,body{overflow-x:clip}
         <li><a href="/event-security/">Event security</a></li>
         <li><a href="/services/fire-watch/">Fire watch</a></li>
         <li><a href="/services/mobile-patrol/">Mobile patrol</a></li>
-        <li><a href="index.html#services">All services ↗</a></li>
+        <li><a href="../index.html#services">All services ↗</a></li>
       </ul>
     </div>
     <div>
@@ -1197,12 +1277,12 @@ html,body{overflow-x:clip}
     <div>
       <h5>Mamba Security</h5>
       <ul>
-        <li><a href="about.html">About us</a></li>
-        <li><a href="about.html">Clients &amp; partners</a></li>
-        <li><a href="about.html">Licences &amp; insurance</a></li>
-        <li><a href="contact.html">Careers</a></li>
-        <li><a href="index.html#resources">Resources</a></li>
-        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="index.html">About us</a></li>
+        <li><a href="index.html">Clients &amp; partners</a></li>
+        <li><a href="index.html">Licences &amp; insurance</a></li>
+        <li><a href="../contact.html">Careers</a></li>
+        <li><a href="../index.html#resources">Resources</a></li>
+        <li><a href="../contact.html">Contact us</a></li>
       </ul>
     </div>
   </div>
@@ -1213,11 +1293,20 @@ html,body{overflow-x:clip}
   <div class="footer-bottom">
     <div class="wrap">
       <span>© 2026 Mamba Security Ltd. All rights reserved.</span>
-      <nav><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></nav>
+      <nav><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../accessibility.html">Accessibility</a></nav>
     </div>
   </div>
 </footer>
 
+<script>
+  // Named First Nations cards: keep false until the client confirms written permission.
+  const SHOW_NAMED_NATIONS = false;
+  if (SHOW_NAMED_NATIONS) {
+    const tpl = document.getElementById('fn-named');
+    const unnamed = document.getElementById('fn-unnamed');
+    if (tpl && unnamed) unnamed.replaceWith(tpl.content.cloneNode(true));
+  }
+</script>
 <script>
   // Mobile menu toggle
   const toggle = document.querySelector('.menu-toggle');

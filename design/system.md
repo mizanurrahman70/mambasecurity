@@ -2,7 +2,7 @@
 _Last checked against code: 2026-11-29_
 
 ## Files
-- index.html (~1345 lines), about.html (~1040 lines). CSS inline in each page's `<style>`, repeated per page. JS inline at the end of `<body>`.
+- index.html (~1345 lines), about-us/index.html (~1340 lines, served at /about-us/, root-relative paths, no `<base>`). CSS inline in each page's `<style>`, repeated per page. JS inline at the end of `<body>`.
 
 ## Fonts
 | Role | Family | Weights | Used on |
@@ -58,16 +58,17 @@ _Last checked against code: 2026-11-29_
 ## Voice
 - Direct, plain, operational. "we/you". Specific BC places and real credentials. CTAs: "Request a Quote", "Call 24/7".
 
-## Section map: about.html
+## Section map: about-us/index.html
 | # | Class / ID | Purpose | Layout | Background |
 |---|---|---|---|---|
-| 1 | .ab-hero | intro + stats | centered over photo, stats strip | dark photo |
+| 1 | .ab-hero | intro + stats + credentials row | centered over photo, stats strip, ✓ credentials row | dark photo |
 | 2 | .ab-story | who we are | photo + text split | white |
 | 3 | .ab-why | why Mamba + credentials | sticky head left, list rows right | soft |
 | 4 | #how-we-work .ab-zz | coverage, industries, core values | alternating photo + text rows (01–03), captioned photos, red edge mark | dark |
 | 5 | #leadership .ab-team | leadership | "command structure": split head + 4 fields, dark front-line panel (2 leaders), 2-group numbered roster | white |
-| 6 | .ab-partners | partnerships | nation cards + 2 lists | dark |
+| 6 | #partners .ab-partners | partnerships | unnamed First Nations block (.ab-fn; named cards in `<template id="fn-named">`, flag SHOW_NAMED_NATIONS) + 2 lists | dark |
 | 7 | .cta-band | CTA | band | dark |
+| 8 | .careers-band | careers CTA → /careers/ | band | soft |
 
 ## Redesign later (existing anti-AI patterns)
 - index.html stats strip in the hero (rule 12)
