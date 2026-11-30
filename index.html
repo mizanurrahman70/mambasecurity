@@ -286,26 +286,44 @@ h3{font-size:17px;font-weight:700}
 .four > div + div{padding-left:28px;border-left:1px solid var(--line)}
 .four .n{display:block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:28px}
 .four p{color:var(--muted);font-size:14px;margin-top:8px}
-/* Why Mamba: centered head, photo flanked by points */
-.why-layout{display:grid;grid-template-columns:1fr minmax(300px,440px) 1fr;gap:56px;align-items:center}
-.why-col{display:flex;flex-direction:column;gap:44px}
+/* Why Mamba: photo left, head + points + CTA right */
+.why-layout{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:80px;align-items:center}
+.why-intro h3{font-size:clamp(22px,2vw,28px);line-height:1.2;max-width:520px}
+.why-intro p{margin-top:14px;color:var(--muted);font-size:15px;max-width:600px}
+.why-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0 36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-stats div{padding:20px 0 20px 24px}
+.why-stats div:first-child{padding-left:0}
+.why-stats div + div{border-left:1px solid var(--line)}
+.why-stats dt{font-family:"Barlow Condensed","Inter",sans-serif;font-size:40px;font-weight:700;line-height:1;color:var(--ink)}
+.why-stats dd{margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.why-col{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px}
 .why-item{display:flex;gap:16px;align-items:flex-start}
-.why-col-r{align-self:start;padding-top:72px}
 .why-mark{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--radius);background:var(--red);color:#fff;margin-top:-2px}
 .why-item p{color:var(--muted);font-size:14px;margin-top:6px;max-width:340px}
-.why-photo{position:relative;margin:12px;justify-self:center;width:calc(100% - 24px)}
+.why-photo{position:relative;margin:12px;width:calc(100% - 24px)}
 .why-photo img{width:100%;aspect-ratio:32/45;object-fit:cover;object-position:center;border-radius:var(--radius);outline:2px solid var(--red);outline-offset:10px}
 .why-photo figcaption{position:absolute;left:16px;bottom:16px;background:var(--ink);padding:12px 16px;border-radius:var(--radius)}
 .why-photo figcaption span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a3a6ad}
-.why-cta{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:64px}
+.why-cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:44px}
+.why-call{display:inline-flex;align-items:center;gap:12px;color:var(--ink)}
+.why-call-ico{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;color:var(--red);transition:background .2s,color .2s,border-color .2s}
+.why-call small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.why-call b{display:block;margin-top:2px;font-size:19px;font-weight:800;letter-spacing:-.01em;transition:color .2s}
+.why-call:hover .why-call-ico{background:var(--red);border-color:var(--red);color:#fff}
+.why-call:hover b{color:var(--red)}
 @media (max-width:1024px){
-  .why-layout{grid-template-columns:1fr 1fr;gap:40px 48px}
-  .why-photo{grid-column:1/-1;grid-row:1;max-width:380px;margin:12px auto 36px}
-  .why-col-r{padding-top:0}
+  .why-layout{grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:48px}
+  .why-col{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:860px){
+  .why-layout{grid-template-columns:1fr;gap:40px}
+  .why-photo{max-width:380px}
 }
 @media (max-width:640px){
-  .why-layout{grid-template-columns:1fr}
   .why-col{gap:28px}
+  .why-stats div{padding-left:14px}
+  .why-stats dt{font-size:32px}
+  .why-stats dd{font-size:10.5px}
 }
 /* How it works: expanding photo panels */
 .flow{display:flex;gap:12px;height:440px}
@@ -1038,20 +1056,29 @@ html,body{overflow-x:clip}
       <p class="lead">Choosing a security partner is a matter of trust. We are a licensed, bonded and insured agency with deep roots in the Abbotsford community.</p>
     </div>
     <div class="why-layout">
-      <ul class="why-col why-col-l">
-        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Local expertise</h3><p>We know the Fraser Valley, from crime trends in Surrey to the logistical needs of Chilliwack.</p></div></li>
-        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>150+ officers on standby</h3><p>We can staff a small private event or a multi-day festival.</p></div></li>
-      </ul>
       <figure class="why-photo">
         <img src="images/why-mamba/community-team.jpg" alt="Mamba Security officers on site" loading="lazy">
-        <figcaption><span>Licensed / Bonded / Insured</span></figcaption>
+        <figcaption><span>The Mamba team</span></figcaption>
       </figure>
-      <ul class="why-col why-col-r">
+      <div class="why-content">
+      <div class="why-intro">
+        <h3>Boots on the ground, not just a guard on site.</h3>
+        <p>We don’t just assign a guard; we design a safety strategy around your site’s risks. Then we back it with detailed daily activity reports and incident logs, so you always have a clear view of what happened on every shift.</p>
+      </div>
+      <dl class="why-stats">
+        <div><dt>2022</dt><dd>Founded in Abbotsford</dd></div>
+        <div><dt>24/7</dt><dd>Dispatch &amp; response</dd></div>
+        <div><dt>BC-wide</dt><dd>Emergency deployments</dd></div>
+      </dl>
+      <ul class="why-col">
+        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Local expertise</h3><p>We know the Fraser Valley, from crime trends in Surrey to the logistical needs of Chilliwack.</p></div></li>
+        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>150+ officers on standby</h3><p>We can staff a small private event or a multi-day festival.</p></div></li>
         <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Rapid deployment</h3><p>Patrol units based across the Fraser Valley, not dispatched from far away, so help arrives sooner.</p></div></li>
-        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Certified professionals</h3><p>Every officer completes rigorous training and background checks to meet our high standards.</p></div></li>
+        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Certified professionals</h3><p>Every officer is BST-certified, background-checked and trained in conflict resolution and emergency protocols.</p></div></li>
       </ul>
+      <div class="why-cta"><a href="#quote" class="btn btn-red">Get a free quote ↗</a><a href="tel:+16723379111" class="why-call" aria-label="Call 24/7 dispatch: 672-337-9111"><span class="why-call-ico"><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Or speak to dispatch</small><b>672-337-9111</b></span></a></div>
+      </div>
     </div>
-    <div class="why-cta"><a href="#quote" class="btn btn-red">Get a free quote ↗</a><a href="tel:6723379111" class="link-arrow">Or call 672-337-9111 ↗</a></div>
   </div>
 </section>
 
