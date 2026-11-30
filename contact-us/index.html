@@ -1003,5 +1003,8 @@ html,body{overflow-x:clip}
   });
 })();
 </script>
-</body>
+<script>
+/* Opened from disk: links to pages that are not built yet (root-absolute, e.g. /event-security/) go to the coming-soon page */
+if(location.protocol==='file:'){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var root=document.querySelector('a.logo').href.replace(/index\.html.*$/,'');location.href=root+'coming-soon/index.html?from='+encodeURIComponent(a.getAttribute('href'));});}
+</script></body>
 </html>

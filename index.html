@@ -975,7 +975,7 @@ html,body{overflow-x:clip}
         <span>24/7 emergency dispatch</span>
       </div>
     </div>
-    <form class="form-card" id="quoteForm" action="/thank-you/" method="post">
+    <form class="form-card" id="quoteForm" action="thank-you/index.html" method="post">
       <h3>Request a quote</h3>
       <p>A few details. A tailored security plan.</p>
       <div class="form-row">
@@ -1421,7 +1421,7 @@ html,body{overflow-x:clip}
       var ev=emergency?'emergency_quote_submit':'quote_submit';
       window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,service:d.service});
       if(typeof window.gtag==='function')window.gtag('event',ev,{service:d.service});
-      setTimeout(function(){location.href='/thank-you/';},300);
+      setTimeout(function(){location.href='thank-you/index.html';},300);
     })
     .catch(function(){btn.disabled=false;err.hidden=false;});
   });
@@ -1463,5 +1463,8 @@ html,body{overflow-x:clip}
   });
 })();
 </script>
-</body>
+<script>
+/* Opened from disk: links to pages that are not built yet (root-absolute, e.g. /event-security/) go to the coming-soon page */
+if(location.protocol==='file:'){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();var root=document.querySelector('a.logo').href.replace(/index\.html.*$/,'');location.href=root+'coming-soon/index.html?from='+encodeURIComponent(a.getAttribute('href'));});}
+</script></body>
 </html>

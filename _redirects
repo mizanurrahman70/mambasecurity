@@ -8,12 +8,13 @@
 /contact/      /contact-us/  301
 /contact.html  /contact-us/  301
 
-# Unbuilt pages fall back to Contact until built. A real page at the same path wins.
-/services/*  /contact-us/  302
-/sectors/*  /contact-us/  302
-/emergency-response/*  /contact-us/  302
-/emergency-response  /contact-us/  302
-/event-security/*  /contact-us/  302
-/event-security  /contact-us/  302
-/areas-we-serve/*  /contact-us/  302
-/careers/*  /contact-us/  302
+# Unbuilt pages show the "coming soon" page (URL kept, 404 status, so Google does not index it).
+# A real page at the same path wins. Delete a line when its page is built.
+/services/*  /coming-soon/index.html  404
+/sectors/*  /coming-soon/index.html  404
+/emergency-response/*  /coming-soon/index.html  404
+/emergency-response  /coming-soon/index.html  404
+/event-security/*  /coming-soon/index.html  404
+/event-security  /coming-soon/index.html  404
+/areas-we-serve/*  /coming-soon/index.html  404
+/careers/*  /coming-soon/index.html  404
