@@ -444,15 +444,31 @@ h3{font-size:17px;font-weight:700}
 .cov-foot{margin-top:auto;padding-top:32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 @media (max-width:1024px){
   .coverage{grid-template-columns:1fr}
+  .cov-radar{padding:40px 32px 0;gap:32px}
+  .cov-stats{margin:0 -32px}
   .cov-scope{width:min(100%,340px)}
+  .cov-info{padding:32px}
 }
 @media (max-width:640px){
-  .cov-radar{padding:36px 20px 0}
+  .cov-radar{padding:32px 20px 0;gap:28px}
   .cov-stats{margin:0 -20px}
-  .cov-info{padding:28px 20px}
-  .cov-cities{grid-template-columns:repeat(2,1fr);gap:0 16px}
-  .cov-tab{padding:12px 10px;font-size:13px}
-  .cov-foot{justify-content:center;text-align:center}
+  .cov-stats div{padding:16px 0}
+  .cov-stats dt{font-size:28px}
+  .cov-stats dd{font-size:10px;letter-spacing:.1em}
+  .cov-scope{width:min(100%,280px)}
+  .cov-ring b{font-size:9px;padding:2px 6px;letter-spacing:.1em}
+  .cov-hq{font-size:11px;letter-spacing:.14em}
+  .cov-info{padding:24px 20px}
+  /* three equal tabs that wrap instead of scrolling off-screen */
+  .cov-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-bottom:22px}
+  .cov-tab{flex-direction:column;justify-content:flex-start;gap:6px;padding:10px 4px 12px;font-size:12.5px;line-height:1.25;white-space:normal;text-align:center}
+  .cov-cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:18px}
+  .cov-cities a{font-size:13.5px;padding:11px 0}
+  .cov-foot{flex-direction:column;justify-content:center;text-align:center;padding-top:24px}
+  .cov-foot .btn{width:100%;justify-content:center}
+}
+@media (max-width:360px){
+  .cov-cities{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.cov-sweep,.cov-core i,.cov-panel.is-active{animation:none}}
 
