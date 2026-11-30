@@ -50,7 +50,7 @@ h3{font-size:17px;font-weight:700}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;font-size:14px;font-weight:600;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
 .btn-red{background:var(--red);color:#fff}
 .btn-red:hover{background:var(--red-dark)}
-.btn-outline{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-outline{border-color:#fff;background:rgba(255,255,255,.1);color:#fff}
 .btn-outline:hover{background:#fff;color:var(--ink)}
 .btn-dark-outline{border-color:var(--ink);color:var(--ink)}
 .btn-dark-outline:hover{background:var(--ink);color:#fff}
@@ -119,7 +119,10 @@ h3{font-size:17px;font-weight:700}
     linear-gradient(120deg,rgba(215,20,26,.28) 0%,rgba(0,0,0,0) 55%)}
 .hero .welcome{font-family:"Barlow Condensed","Inter",sans-serif;font-size:clamp(14px,1.6vw,18px);font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#fff;margin-bottom:6px}
 .hero h1{font-family:"Barlow Condensed","Inter",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:1;font-size:clamp(52px,10vw,128px)}
-.hero h1 .accent{color:var(--red);display:inline-block}
+.hero h1.hero-rotator{font-size:clamp(36px,6.4vw,84px);line-height:1.04;max-width:16ch;min-height:2.08em;display:flex;align-items:center;justify-content:center}
+.hero .rot{display:block;transition:opacity .45s ease}
+.hero .rot.is-out{opacity:0}
+@media (max-width:767px){.scroll-down{display:none}}
 .hero .tagline{font-family:"Barlow Condensed","Inter",sans-serif;font-size:clamp(16px,2vw,24px);font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#fff;margin:22px 0 0;max-width:none}
 .scroll-down{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-size:10px;letter-spacing:.24em;font-weight:700;text-transform:uppercase;opacity:.9}
 .scroll-down:hover{color:var(--red)}
@@ -167,6 +170,24 @@ h3{font-size:17px;font-weight:700}
 .p-card .ph{aspect-ratio:16/9}
 .p-card-body{padding:22px}
 .p-card-body p{color:var(--muted);margin:8px 0 16px;font-size:14px}
+/* Links hidden until target pages exist: to go live, rename data-href to href and remove is-pending */
+.p-card.is-pending{cursor:default}.p-card.is-pending:hover{box-shadow:none;transform:none}.p-card.is-pending .link-arrow{display:none}
+
+
+/* Partners logo wall */
+.logo-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.logo-wall .logo-card{width:auto;filter:grayscale(1);opacity:.7;transition:filter .25s,opacity .25s}
+.logo-wall .logo-card:hover{filter:none;opacity:1}
+.logo-card.is-text span{font-weight:700;font-size:15px;line-height:1.25;text-align:center;color:var(--ink)}
+@media (max-width:860px){.logo-wall{grid-template-columns:repeat(2,1fr)}}
+/* Reviews (static, no repeats) */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review-grid .review-card{width:auto}
+@media (max-width:860px){.review-grid{grid-template-columns:1fr}}
+/* Quote form emergency */
+.emergency-note{margin-top:10px;padding:12px 14px;background:#c8141a;color:#fff;border-radius:var(--radius);font-size:14px;font-weight:600}
+.emergency-note a{color:#fff;text-decoration:underline}
+.form-error{margin-top:12px;color:#ff8a8d;font-size:13px}
 
 /* ---------- Services ---------- */
 .section-head.center{gap:0}
@@ -435,6 +456,14 @@ h3{font-size:17px;font-weight:700}
 .res-card h3{font-size:19px;margin:8px 0}
 .res-card p{color:var(--muted);font-size:14px;margin-bottom:12px}
 .res-card:hover h3{color:var(--red)}
+.ig-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ig-item{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:var(--radius);background:#e9e9e9}
+.ig-item .instagram-media,.ig-item iframe{position:absolute!important;top:-56px;left:0;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;border:0!important;box-shadow:none!important;pointer-events:none}
+.ig-item.ig-wide .instagram-media,.ig-item.ig-wide iframe{width:126%!important;left:-13%}
+.ig-link{position:absolute;inset:0;z-index:2;background:rgba(0,0,0,0);transition:background .3s ease}
+.ig-link:hover{background:rgba(0,0,0,.2)}
+.ig-link:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:900px){.ig-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- Social gallery ---------- */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -578,6 +607,54 @@ h3{font-size:17px;font-weight:700}
 }
 @media (min-width:769px){.m-call{display:none}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How fast can you deploy guards?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Call our 24/7 emergency line at 672-337-9111. We’ll confirm your location, assess the need and coordinate available officers. Deployment timing depends on location and coverage required."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do security guards cost in BC?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rates depend on the type of service, site location, hours of coverage and number of officers. Request a quote and we’ll put together a clear, tailored estimate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are your security officers licensed and insured?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. All Mamba officers are BC licensed. We are bonded, WorkSafeBC registered and carry $5M in liability coverage."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you provide security outside the Lower Mainland?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. We’re based in Abbotsford and serve the Fraser Valley, Metro Vancouver, the Interior and Northern BC, including emergency deployments province wide."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can you build a security plan for my site or event?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Absolutely. We create site specific plans shaped by your risks, operations and priorities, from construction sites to festivals."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -712,12 +789,12 @@ h3{font-size:17px;font-weight:700}
     </div>
     <div class="wrap">
       <div class="hero-inner">
-        <span class="welcome">Welcome to</span>
-        <h1><span class="accent">MAMBA</span> SECURITY</h1>
+        <span class="welcome">Mamba Security</span>
+        <h1 class="hero-rotator"><span class="rot" id="heroRot" aria-live="polite">24/7 Emergency &amp; Wildfire Response</span></h1>
         <p class="tagline">Integrity . Discipline . Reliability</p>
         <div class="hero-actions">
           <a href="#quote" class="btn btn-red">Request a Quote ↗</a>
-          <a href="tel:6723379111" class="btn btn-outline">24/7 Emergency Line ↗</a>
+          <a href="tel:+16723379111" class="btn btn-outline">24/7 Emergency Line ↗</a>
         </div>
       </div>
     </div>
@@ -756,15 +833,15 @@ h3{font-size:17px;font-weight:700}
       </div>
     </div>
     <div class="purpose-grid">
-      <a href="#" class="p-card">
+      <a data-href="/emergency-response/" class="p-card is-pending">
         <div class="ph" style="background-image:url('images/purpose/emergency-wildfire.jpg'),linear-gradient(135deg,#3a1d10,#120a07);background-position:center 20%"></div>
         <div class="p-card-body"><h3>Emergency &amp; wildfire</h3><p>Rapid, coordinated security when your community needs it most.</p><span class="link-arrow">Explore emergency response ↗</span></div>
       </a>
-      <a href="#" class="p-card">
+      <a data-href="/sectors/first-nations-indigenous-community-security/" class="p-card is-pending">
         <div class="ph" style="background-image:url('images/purpose/first-nations.jpg'),linear-gradient(135deg,#1f2a3a,#0c0f14);background-position:center 30%"></div>
         <div class="p-card-body"><h3>First Nations communities</h3><p>Community first protection, built on respect and trusted partnerships.</p><span class="link-arrow">Our community approach ↗</span></div>
       </a>
-      <a href="#" class="p-card">
+      <a data-href="/event-security/" class="p-card is-pending">
         <div class="ph" style="background-image:url('images/purpose/events.jpg'),linear-gradient(135deg,#2a1a40,#0f0b16)"></div>
         <div class="p-card-body"><h3>Events &amp; gatherings</h3><p>Confident crowds. Safer experiences. Security that fits your event.</p><span class="link-arrow">Explore event security ↗</span></div>
       </a>
@@ -783,22 +860,22 @@ h3{font-size:17px;font-weight:700}
   </div>
   <div class="svc-full">
     <div class="svc-grid">
-      <a href="/services/fire-watch/" class="svc-card"><img src="images/services/fire-watch.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Fire Watch</h3><div class="svc-desc"><p>Code-conscious patrols for hot work and system impairments.</p></div></div></a>
-      <a href="/services/construction-site-security/" class="svc-card"><img src="images/services/construction-site.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Construction Site Security</h3><div class="svc-desc"><p>Protect your people, equipment and progress.</p></div></div></a>
-      <a href="/services/mobile-patrol/" class="svc-card"><img src="images/services/mobile-patrol.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Mobile Patrol</h3><div class="svc-desc"><p>Marked patrols, checks and responsive coverage.</p></div></div></a>
-      <a href="/services/retail-loss-prevention/" class="svc-card"><img src="images/services/retail-loss-prevention.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Retail &amp; Loss Prevention</h3><div class="svc-desc"><p>A safer environment for shoppers and staff.</p></div></div></a>
-      <a href="/services/executive-protection/" class="svc-card"><img src="images/services/executive-protection.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Executive Protection</h3><div class="svc-desc"><p>Discreet personal protection and secure transport.</p></div></div></a>
-      <a href="/services/concierge-security/" class="svc-card"><img src="images/services/concierge.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Concierge Security</h3><div class="svc-desc"><p>A welcoming presence. Controlled building access.</p></div></div></a>
-      <a href="/services/strata-residential-security/" class="svc-card"><img src="images/services/strata-residential.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Strata &amp; Residential</h3><div class="svc-desc"><p>Everyday peace of mind, right at home.</p></div></div></a>
-      <a href="/services/industrial-warehouse-security/" class="svc-card"><img src="images/services/industrial-warehouse.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Industrial &amp; Warehouse</h3><div class="svc-desc"><p>Gatehouse, yard and after-hours protection.</p></div></div></a>
-      <a href="/services/cctv-alarm-response/" class="svc-card"><img src="images/services/cctv-alarm-response.jpg" alt="" loading="lazy"><div class="svc-body"><h3>CCTV &amp; Alarm Response</h3><div class="svc-desc"><p>Monitor, verify and respond to incidents.</p></div></div></a>
-      <a href="/services/access-gate-control/" class="svc-card"><img src="images/services/access-gate-control.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Access &amp; Gate Control</h3><div class="svc-desc"><p>Keep the right people moving safely.</p></div></div></a>
-      <a href="/services/asset-protection/" class="svc-card"><img src="images/services/asset-protection.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Asset Protection</h3><div class="svc-desc"><p>Safeguard valuable equipment and infrastructure.</p></div></div></a>
-      <a href="/services/corporate-security/" class="svc-card"><img src="images/services/corporate-security.jpg" alt="" loading="lazy"><div class="svc-body"><h3>Corporate Security</h3><div class="svc-desc"><p>Professional protection for your workplace.</p></div></div></a>
+      <a href="/services/fire-watch/" class="svc-card"><img src="images/services/fire-watch.jpg" alt="Mamba fire watch officer on patrol" loading="lazy"><div class="svc-body"><h3>Fire Watch</h3><div class="svc-desc"><p>Code-conscious patrols for hot work and system impairments.</p></div></div></a>
+      <a href="/services/construction-site-security/" class="svc-card"><img src="images/services/construction-site.jpg" alt="Security officer at a construction site" loading="lazy"><div class="svc-body"><h3>Construction Site Security</h3><div class="svc-desc"><p>Protect your people, equipment and progress.</p></div></div></a>
+      <a href="/services/mobile-patrol/" class="svc-card"><img src="images/services/mobile-patrol.jpg" alt="Mamba marked patrol vehicle" loading="lazy"><div class="svc-body"><h3>Mobile Patrol</h3><div class="svc-desc"><p>Marked patrols, checks and responsive coverage.</p></div></div></a>
+      <a href="/services/retail-loss-prevention/" class="svc-card"><img src="images/services/retail-loss-prevention.jpg" alt="Security officer in a retail store" loading="lazy"><div class="svc-body"><h3>Retail &amp; Loss Prevention</h3><div class="svc-desc"><p>A safer environment for shoppers and staff.</p></div></div></a>
+      <a href="/services/executive-protection/" class="svc-card"><img src="images/services/executive-protection.jpg" alt="Executive protection officer with client" loading="lazy"><div class="svc-body"><h3>Executive Protection</h3><div class="svc-desc"><p>Discreet personal protection and secure transport.</p></div></div></a>
+      <a href="/services/concierge-security/" class="svc-card"><img src="images/services/concierge.jpg" alt="Concierge security officer in a building lobby" loading="lazy"><div class="svc-body"><h3>Concierge Security</h3><div class="svc-desc"><p>A welcoming presence. Controlled building access.</p></div></div></a>
+      <a href="/services/strata-residential-security/" class="svc-card"><img src="images/services/strata-residential.jpg" alt="Security officer at a residential building" loading="lazy"><div class="svc-body"><h3>Strata &amp; Residential</h3><div class="svc-desc"><p>Everyday peace of mind, right at home.</p></div></div></a>
+      <a href="/services/industrial-warehouse-security/" class="svc-card"><img src="images/services/industrial-warehouse.jpg" alt="Security at an industrial warehouse yard" loading="lazy"><div class="svc-body"><h3>Industrial &amp; Warehouse</h3><div class="svc-desc"><p>Gatehouse, yard and after-hours protection.</p></div></div></a>
+      <a href="/services/cctv-alarm-response/" class="svc-card"><img src="images/services/cctv-alarm-response.jpg" alt="CCTV monitoring and alarm response" loading="lazy"><div class="svc-body"><h3>CCTV &amp; Alarm Response</h3><div class="svc-desc"><p>Monitor, verify and respond to incidents.</p></div></div></a>
+      <a href="/services/access-gate-control/" class="svc-card"><img src="images/services/access-gate-control.jpg" alt="Officer controlling an access gate" loading="lazy"><div class="svc-body"><h3>Access &amp; Gate Control</h3><div class="svc-desc"><p>Keep the right people moving safely.</p></div></div></a>
+      <a href="/services/asset-protection/" class="svc-card"><img src="images/services/asset-protection.jpg" alt="Asset and equipment protection" loading="lazy"><div class="svc-body"><h3>Asset Protection</h3><div class="svc-desc"><p>Safeguard valuable equipment and infrastructure.</p></div></div></a>
+      <a href="/services/corporate-security/" class="svc-card"><img src="images/services/corporate-security.jpg" alt="Corporate security officer at a workplace" loading="lazy"><div class="svc-body"><h3>Corporate Security</h3><div class="svc-desc"><p>Professional protection for your workplace.</p></div></div></a>
     </div>
   </div>
   <div class="wrap">
-    <div class="svc-more"><a href="#" class="link-arrow">View all services ↗</a></div>
+    <div class="svc-more"><a href="/services/" class="link-arrow">View all services ↗</a></div>
   </div>
 </section>
 
@@ -814,14 +891,14 @@ h3{font-size:17px;font-weight:700}
     </div>
     <div class="sectors">
       <div class="sector-stage" aria-live="polite">
-        <figure class="sector-slide is-active"><img src="images/sectors/municipal.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">01 / 08</span><h3>Municipal &amp; public sector</h3><p>Patrols, facility security and community support for civic buildings, parks and public spaces.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
-        <figure class="sector-slide"><img src="images/sectors/utilities-energy.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">02 / 08</span><h3>Utilities &amp; energy</h3><p>Site checks and access control for substations, yards and remote infrastructure.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
-        <figure class="sector-slide"><img src="images/sectors/construction.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">03 / 08</span><h3>Construction</h3><p>After-hours guarding, fire watch and gate control that protect equipment and keep projects on schedule.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
-        <figure class="sector-slide"><img src="images/sectors/logistics.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">04 / 08</span><h3>Logistics</h3><p>Gatehouse, yard and warehouse coverage to keep goods and vehicles moving safely.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
-        <figure class="sector-slide"><img src="images/sectors/retail-plazas.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">05 / 08</span><h3>Retail plazas</h3><p>A visible, friendly presence that deters theft and keeps shoppers and tenants at ease.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
-        <figure class="sector-slide"><img src="images/sectors/restoration-insurance.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">06 / 08</span><h3>Restoration &amp; insurance</h3><p>Rapid site securing after fire, flood or break-ins, so properties stay protected while work is done.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
-        <figure class="sector-slide"><img src="images/sectors/first-nations.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">07 / 08</span><h3>First Nations communities</h3><p>Respectful, community-focused security and emergency support, delivered in partnership.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
-        <figure class="sector-slide"><img src="images/sectors/events-entertainment.jpg" alt="" loading="lazy"><figcaption><span class="sector-num">08 / 08</span><h3>Events &amp; entertainment</h3><p>Crowd management, entry screening and on-site response for festivals, venues and private events.</p><a href="#quote" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide is-active"><img src="images/sectors/municipal.jpg" alt="Mamba officer patrolling a municipal public space" loading="lazy"><figcaption><span class="sector-num">01 / 08</span><h3>Municipal &amp; public sector</h3><p>Patrols, facility security and community support for civic buildings, parks and public spaces.</p><a href="/sectors/municipal-public-sector/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/sectors/utilities-energy.jpg" alt="Security at a utilities and energy site" loading="lazy"><figcaption><span class="sector-num">02 / 08</span><h3>Utilities &amp; energy</h3><p>Site checks and access control for substations, yards and remote infrastructure.</p><a href="/sectors/utilities-energy/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/sectors/construction.jpg" alt="Construction site secured by Mamba officers" loading="lazy"><figcaption><span class="sector-num">03 / 08</span><h3>Construction</h3><p>After-hours guarding, fire watch and gate control that protect equipment and keep projects on schedule.</p><a href="/sectors/construction/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/sectors/logistics.jpg" alt="Logistics yard and warehouse security" loading="lazy"><figcaption><span class="sector-num">04 / 08</span><h3>Logistics</h3><p>Gatehouse, yard and warehouse coverage to keep goods and vehicles moving safely.</p><a href="/sectors/logistics/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/sectors/retail-plazas.jpg" alt="Security presence at a retail plaza" loading="lazy"><figcaption><span class="sector-num">05 / 08</span><h3>Retail plazas</h3><p>A visible, friendly presence that deters theft and keeps shoppers and tenants at ease.</p><a href="/sectors/retail-plazas/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/sectors/restoration-insurance.jpg" alt="Site secured after fire or flood damage" loading="lazy"><figcaption><span class="sector-num">06 / 08</span><h3>Restoration &amp; insurance</h3><p>Rapid site securing after fire, flood or break-ins, so properties stay protected while work is done.</p><a href="/sectors/restoration-insurance/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/sectors/first-nations.jpg" alt="Mamba officers supporting a First Nations community" loading="lazy"><figcaption><span class="sector-num">07 / 08</span><h3>First Nations communities</h3><p>Respectful, community-focused security and emergency support, delivered in partnership.</p><a href="/sectors/first-nations-indigenous-community-security/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
+        <figure class="sector-slide"><img src="images/sectors/events-entertainment.jpg" alt="Event security crowd management" loading="lazy"><figcaption><span class="sector-num">08 / 08</span><h3>Events &amp; entertainment</h3><p>Crowd management, entry screening and on-site response for festivals, venues and private events.</p><a href="/sectors/events-entertainment/" class="link-arrow">Talk to us ↗</a></figcaption></figure>
       </div>
       <ol class="sector-tabs" role="tablist" aria-label="Sectors">
         <li><button type="button" role="tab" class="is-active" aria-selected="true"><span>01</span>Municipal &amp; public sector</button></li>
@@ -848,9 +925,65 @@ h3{font-size:17px;font-weight:700}
       <div><b>9</b><span>CHECKPOINTS</span></div>
       <div><b>24/7</b><span>TOWN PATROL</span></div>
     </div>
-    <a href="#" class="btn btn-red">Read the case study ↗</a>
+    <a href="/case-studies/village-of-clinton-wildfire-response/" class="btn btn-red">Read the case study ↗</a>
   </div>
-  <div class="case-img ph"><span class="caption">MAMBA OFFICERS IN THE FIELD</span></div>
+  <div class="case-img ph" role="img" aria-label="Mamba officers at a Clinton wildfire checkpoint"><span class="caption">MAMBA OFFICERS IN THE FIELD</span></div>
+</section>
+
+<!-- Contact / Quote -->
+<section class="section dark" id="quote">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Let’s talk security</span>
+      <h2>Your protection<br>starts here.</h2>
+      <p class="lead">Tell us what you need. We’ll connect you with the right security solution.</p>
+      <div class="immediate">
+        <small>FOR IMMEDIATE ASSISTANCE</small>
+        <a href="tel:6723379111">672-337-9111</a>
+        <span>24/7 emergency dispatch</span>
+      </div>
+    </div>
+    <form class="form-card" id="quoteForm" action="/thank-you/" method="post">
+      <h3>Request a quote</h3>
+      <p>A few details. A tailored security plan.</p>
+      <div class="form-row">
+        <div class="field"><label for="name">Full name *</label><input id="name" name="name" required placeholder="Your name"></div>
+        <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" required placeholder="Your phone number"></div>
+      </div>
+      <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
+      <div class="form-row">
+        <div class="field"><label for="service">Service required *</label>
+          <select id="service" name="service" required aria-describedby="emergencyNote">
+            <option value="">Select a service</option>
+            <option value="Emergency: need guards today">Emergency: need guards today</option>
+            <option>Fire Watch</option>
+            <option>Construction Site Security</option>
+            <option>Mobile Patrol</option>
+            <option>Retail &amp; Loss Prevention</option>
+            <option>Executive Protection</option>
+            <option>Concierge Security</option>
+            <option>Strata &amp; Residential</option>
+            <option>Industrial &amp; Warehouse</option>
+            <option>CCTV &amp; Alarm Response</option>
+            <option>Access &amp; Gate Control</option>
+            <option>Asset Protection</option>
+            <option>Corporate Security</option>
+            <option>Event Security</option>
+            <option>Other</option>
+          </select>
+          <div class="emergency-note" id="emergencyNote" role="alert" hidden>Call now for fastest response: <a href="tel:+16723379111">672-337-9111</a></div>
+        </div>
+        <div class="field"><label for="city">City *</label><input id="city" name="city" required placeholder="Your city"></div>
+      </div>
+      <div class="field"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Tell us about your security needs…"></textarea></div>
+      <div class="form-foot">
+        <div class="form-checks"><span>Licensed</span><span>Bonded</span><span>$5M insured</span></div>
+        <button type="submit" class="btn btn-red">Request my quote ↗</button>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden>Sorry, something went wrong. Please call 672-337-9111.</p>
+      <p class="privacy">Your details stay private and are only used to respond to your enquiry.</p>
+    </form>
+  </div>
 </section>
 
 <!-- Why Mamba -->
@@ -858,13 +991,13 @@ h3{font-size:17px;font-weight:700}
   <div class="wrap">
     <div class="section-head center">
       <span class="eyebrow">Why Mamba</span>
-      <h2>Why the Lower Mainland trusts Mamba.</h2>
+      <h2>Why BC trusts Mamba.</h2>
       <p class="lead">Choosing a security partner is a matter of trust. We are a licensed, bonded and insured agency with deep roots in the Abbotsford community.</p>
     </div>
     <div class="why-layout">
       <ul class="why-col why-col-l">
         <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Local expertise</h3><p>We know the Fraser Valley, from crime trends in Surrey to the logistical needs of Chilliwack.</p></div></li>
-        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>One contact, every trade</h3><p>One point of contact for security guards, fire watch and network infrastructure (fiber and cabling).</p></div></li>
+        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>150+ officers on standby</h3><p>We can staff a small private event or a multi-day festival.</p></div></li>
       </ul>
       <figure class="why-photo">
         <img src="images/why-mamba/community-team.jpg" alt="Mamba Security officers on site" loading="lazy">
@@ -872,7 +1005,7 @@ h3{font-size:17px;font-weight:700}
       </figure>
       <ul class="why-col why-col-r">
         <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Rapid deployment</h3><p>Patrol units based across the Fraser Valley, not dispatched from far away, so help arrives sooner.</p></div></li>
-        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Certified professionals</h3><p>Every officer completes rigorous training and background checks to meet our Elite Standard.</p></div></li>
+        <li class="why-item"><span class="why-mark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h3>Certified professionals</h3><p>Every officer completes rigorous training and background checks to meet our high standards.</p></div></li>
       </ul>
     </div>
     <div class="why-cta"><a href="#quote" class="btn btn-red">Get a free quote ↗</a><a href="tel:6723379111" class="link-arrow">Or call 672-337-9111 ↗</a></div>
@@ -917,35 +1050,14 @@ h3{font-size:17px;font-weight:700}
       <p class="lead">From local businesses to community clubs, we earn trust through reliable service, clear communication, and officers who care.</p>
     </div>
   </div>
-  <div class="logos">
-      <div class="logo-row">
-        <div class="logo-card"><img src="images/clients/redstar.png" alt="Redstar Transport" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/bollywood-bang.png" alt="Bollywood Bang" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/capacity.png" alt="Capacity" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/nandis.png" alt="Nandi's Flavors of India" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/maskeen.png" alt="Maskeen" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/phantom-creek.png" alt="Phantom Creek Estates" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/samiahmoo.png" alt="Se-Mi-Ah-Mu Canna Store" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/sunset-ranch.png" alt="Sunset Ranch Golf &amp; Country Club" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/tower-ranch.png" alt="Tower Ranch Golf Club" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/townline.png" alt="Townline Insurance" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/wct.png" alt="WCT Engineered Wood Products" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/cjb.png" alt="CJB Restoration Services" loading="lazy"></div>
-      </div>
-      <div class="logo-row reverse">
-        <div class="logo-card"><img src="images/clients/tower-ranch.png" alt="Tower Ranch Golf Club" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/cjb.png" alt="CJB Restoration Services" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/sunset-ranch.png" alt="Sunset Ranch Golf &amp; Country Club" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/nandis.png" alt="Nandi's Flavors of India" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/townline.png" alt="Townline Insurance" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/redstar.png" alt="Redstar Transport" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/samiahmoo.png" alt="Se-Mi-Ah-Mu Canna Store" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/capacity.png" alt="Capacity" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/wct.png" alt="WCT Engineered Wood Products" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/maskeen.png" alt="Maskeen" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/bollywood-bang.png" alt="Bollywood Bang" loading="lazy"></div>
-        <div class="logo-card"><img src="images/clients/phantom-creek.png" alt="Phantom Creek Estates" loading="lazy"></div>
-      </div>
+  <div class="wrap">
+    <div class="logo-wall">
+      <div class="logo-card is-text"><span>Alvarez &amp; Marsal</span></div>
+      <div class="logo-card is-text"><span>Urban One Builders</span></div>
+      <div class="logo-card is-text"><span>Arctic Arrow Powerline Group</span></div>
+      <div class="logo-card is-text"><span>Red Valley Enterprises</span></div>
+      <div class="logo-card"><img src="images/clients/cjb.png" alt="CJB Restoration Services" loading="lazy"></div>
+    </div>
   </div>
   <div class="wrap">
     <div class="section-head reviews-head">
@@ -954,120 +1066,24 @@ h3{font-size:17px;font-weight:700}
       <p class="lead">From large public events to private businesses, here’s how clients and attendees describe working with Mamba Security.</p>
     </div>
   </div>
-  <div class="reviews">
-    <div class="review-row">
-      <article class="review-card">
-        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
-        <blockquote>I wasn’t at the event in person, but after watching hours of protest footage, I can say the security team handled everything professionally and kept the environment safe. Well done.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/gurvir.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Gurvir Johal</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
-      </article>
-      <article class="review-card">
-        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
-        <blockquote>Highly recommend Mamba Security. I witnessed how they managed a massive protest crowd with complete professionalism. They kept the event peaceful and ensured everyone’s safety.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/jaspal.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Jaspal Sandhu</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
-      </article>
+  <div class="wrap"><div class="review-grid">
       <article class="review-card">
         <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
         <blockquote>It was a great experience with Mamba Security. Their guards made sure people were safe at every step. Fully trained, fully professional.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/manjit.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Manjit Kaur</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
-      </article>
-      <article class="review-card">
-        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
-        <blockquote>Excellent work by this company. Their team controlled the crowd extremely well, especially when a few aggressive counter-protestors tried to create trouble.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/rhonda.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Rhonda Dueck</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/manjit.svg" alt="Avatar for Manjit Kaur" width="40" height="40" loading="lazy"></span><div><cite>Manjit Kaur</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
       </article>
       <article class="review-card">
         <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
         <blockquote>Mamba Security is the most organized and skilled security company in BC. They protected my business perfectly and created the ideal security plan for our event.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/jasdeep.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Jasdeep Brar</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/jasdeep.svg" alt="Avatar for Jasdeep Brar" width="40" height="40" loading="lazy"></span><div><cite>Jasdeep Brar</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
       </article>
       <article class="review-card">
         <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
         <blockquote>Mamba Security is a first-class security service. I’ve seen them handle multiple events with professionalism and confidence. Highly recommended.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/navkash.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Navkash Gill</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
+        <div class="review-by"><span class="avatar"><img src="images/reviews/navkash.svg" alt="Avatar for Navkash Gill" width="40" height="40" loading="lazy"></span><div><cite>Navkash Gill</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
       </article>
-    </div>
-    <div class="review-row reverse">
-      <article class="review-card">
-        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
-        <blockquote>Excellent work by this company. Their team controlled the crowd extremely well, especially when a few aggressive counter-protestors tried to create trouble.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/rhonda.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Rhonda Dueck</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
-      </article>
-      <article class="review-card">
-        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
-        <blockquote>Mamba Security is a first-class security service. I’ve seen them handle multiple events with professionalism and confidence. Highly recommended.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/navkash.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Navkash Gill</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
-      </article>
-      <article class="review-card">
-        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
-        <blockquote>I wasn’t at the event in person, but after watching hours of protest footage, I can say the security team handled everything professionally and kept the environment safe. Well done.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/gurvir.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Gurvir Johal</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
-      </article>
-      <article class="review-card">
-        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
-        <blockquote>Mamba Security is the most organized and skilled security company in BC. They protected my business perfectly and created the ideal security plan for our event.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/jasdeep.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Jasdeep Brar</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
-      </article>
-      <article class="review-card">
-        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
-        <blockquote>Highly recommend Mamba Security. I witnessed how they managed a massive protest crowd with complete professionalism. They kept the event peaceful and ensured everyone’s safety.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/jaspal.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Jaspal Sandhu</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
-      </article>
-      <article class="review-card">
-        <div class="review-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="review-q" aria-hidden="true">“</span></div>
-        <blockquote>It was a great experience with Mamba Security. Their guards made sure people were safe at every step. Fully trained, fully professional.</blockquote>
-        <div class="review-by"><span class="avatar"><img src="images/reviews/manjit.svg" alt="" width="40" height="40" loading="lazy"></span><div><cite>Manjit Kaur</cite><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Client feedback</small></div></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- Contact / Quote -->
-<section class="section dark" id="quote">
-  <div class="wrap contact-grid">
-    <div>
-      <span class="eyebrow">Let’s talk security</span>
-      <h2>Your protection<br>starts here.</h2>
-      <p class="lead">Tell us what you need. We’ll connect you with the right security solution.</p>
-      <div class="immediate">
-        <small>FOR IMMEDIATE ASSISTANCE</small>
-        <a href="tel:6723379111">672-337-9111</a>
-        <span>24/7 emergency dispatch</span>
-      </div>
-    </div>
-    <form class="form-card" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks — we’ll be in touch ✓';">
-      <h3>Request a quote</h3>
-      <p>A few details. A tailored security plan.</p>
-      <div class="form-row">
-        <div class="field"><label for="name">Full name *</label><input id="name" required placeholder="Your name"></div>
-        <div class="field"><label for="phone">Phone number *</label><input id="phone" type="tel" required placeholder="Your phone number"></div>
-      </div>
-      <div class="field"><label for="email">Email address *</label><input id="email" type="email" required placeholder="you@company.com"></div>
-      <div class="form-row">
-        <div class="field"><label for="service">Service required *</label>
-          <select id="service" required>
-            <option value="">Select a service</option>
-            <option>Emergency &amp; wildfire response</option>
-            <option>Fire watch</option>
-            <option>Construction site security</option>
-            <option>Mobile patrol</option>
-            <option>Event security</option>
-            <option>Retail &amp; loss prevention</option>
-            <option>Executive protection</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="field"><label for="city">City *</label><input id="city" required placeholder="Your city"></div>
-      </div>
-      <div class="field"><label for="msg">Message</label><textarea id="msg" placeholder="Tell us about your security needs…"></textarea></div>
-      <div class="form-foot">
-        <div class="form-checks"><span>Licensed</span><span>Bonded</span><span>$5M insured</span></div>
-        <button type="submit" class="btn btn-red">Request my quote ↗</button>
-      </div>
-      <p class="privacy">Your details stay private and are only used to respond to your enquiry.</p>
-    </form>
-  </div>
-</section>
+    </div></div>
+  </section>
 
 <!-- Areas -->
 <section class="section soft" id="areas">
@@ -1125,20 +1141,20 @@ h3{font-size:17px;font-weight:700}
         <h2>A safer tomorrow starts with insight.</h2>
         <p class="lead">Practical guides for better prepared sites, communities and events.</p>
       </div>
-      <a href="#" class="link-arrow">All resources ↗</a>
+      <a href="/resources/" class="link-arrow">All resources ↗</a>
     </div>
     <div class="res-grid">
-      <a href="#" class="res-card">
+      <a href="/resources/fire-watch-requirements-in-bc/" class="res-card">
         <div class="ph" style="background-image:url('images/resources/fire-watch-requirements.jpg'),linear-gradient(135deg,#4a0b0e,#120607)"></div>
         <span class="cat">FIRE &amp; SAFETY</span><h3>Fire Watch Requirements in BC</h3>
         <p>What to know about patrols, records and site readiness.</p><span class="link-arrow">Read article ↗</span>
       </a>
-      <a href="#" class="res-card">
+      <a href="/resources/how-to-prepare-a-site-for-wildfire-season/" class="res-card">
         <div class="ph" style="background-image:url('images/resources/wildfire-season.jpg'),linear-gradient(135deg,#3a1d10,#100806)"></div>
         <span class="cat">EMERGENCY PREPAREDNESS</span><h3>How to Prepare a Site for Wildfire Season</h3>
         <p>Build a practical plan before the season begins.</p><span class="link-arrow">Read article ↗</span>
       </a>
-      <a href="#" class="res-card">
+      <a href="/resources/how-to-plan-security-for-a-festival/" class="res-card">
         <div class="ph" style="background-image:url('images/resources/festival-security.jpg'),linear-gradient(135deg,#2a1a40,#0f0b16);background-position:center 30%"></div>
         <span class="cat">EVENT SECURITY</span><h3>How to Plan Security for a Festival</h3>
         <p>Put safety at the heart of your next gathering.</p><span class="link-arrow">Read article ↗</span>
@@ -1147,102 +1163,23 @@ h3{font-size:17px;font-weight:700}
   </div>
 </section>
 
-<!-- Latest / social -->
-<section class="section soft">
+<!-- Instagram -->
+<section class="section soft" id="instagram">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">On duty. In your community.</span>
-        <h2>The latest from Mamba.</h2>
+        <span class="eyebrow">Instagram</span>
+        <h2>Follow us @securemamba</h2>
       </div>
-      <a href="#" class="link-arrow">Follow @securemamba ↗</a>
+      <a href="https://www.instagram.com/securemamba" target="_blank" rel="noopener" class="link-arrow">Follow on Instagram ↗</a>
     </div>
-    <div class="gallery">
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-1.jpg'),linear-gradient(160deg,#2b2c31,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>22 November 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Front of stage at last night’s show. Crowd safety starts with the right team in the right place.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-2.jpg'),linear-gradient(160deg,#3a0c0f,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>18 November 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Out at the community event today. Come say hi at the Mamba booth and meet the team.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-3.jpg'),linear-gradient(160deg,#23262d,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>14 November 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Eyes on every camera. Our monitoring team keeps watch so your site never goes unseen.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-4.jpg'),linear-gradient(160deg,#3d3f45,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>9 November 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Professional appearance matters. Our officers represent Mamba and our clients with pride.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-5.jpg'),linear-gradient(160deg,#4a0b0e,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>4 November 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Training day. Sharpening the skills our officers rely on in the field, every season.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-6.jpg'),linear-gradient(160deg,#1c2433,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>30 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Briefed, aligned and ready. Another deployment, same Mamba standard.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-1.jpg'),linear-gradient(160deg,#2b2c31,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>26 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Night shift, steady eyes. Our patrols keep sites secure long after the gates close.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-2.jpg'),linear-gradient(160deg,#3a0c0f,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>21 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>On site with the crew. Good security starts with knowing the people you protect.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-3.jpg'),linear-gradient(160deg,#23262d,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>16 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>From the control room to the front gate, our team stays connected on every shift.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-4.jpg'),linear-gradient(160deg,#3d3f45,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>11 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Uniformed. Prepared. Professional. That is the Mamba standard on every assignment.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-5.jpg'),linear-gradient(160deg,#4a0b0e,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>6 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Refresher training in progress. Sharpening the skills our officers rely on.</p>
-        </div>
-      </a>
-      <a href="#" class="post">
-        <div class="ph" style="background-image:url('images/social/post-6.jpg'),linear-gradient(160deg,#1c2433,#0e0e10)"></div>
-        <div class="post-info">
-          <div class="post-meta"><div><b>securemamba</b><time>1 October 2026</time></div><svg aria-hidden="true"><use href="#i-ig"/></svg></div>
-          <p>Another morning briefing, another team ready to serve the community.</p>
-        </div>
-      </a>
+    <div class="ig-row">
+      <div class="ig-item"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CtZXUxOOjVE/" data-instgrm-version="14"></blockquote><a class="ig-link" href="https://www.instagram.com/p/CtZXUxOOjVE/" target="_blank" rel="noopener" aria-label="Open Instagram post 1 by @securemamba"></a></div>
+      <div class="ig-item"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DencvYqI99G/" data-instgrm-version="14"></blockquote><a class="ig-link" href="https://www.instagram.com/p/DencvYqI99G/" target="_blank" rel="noopener" aria-label="Open Instagram post 2 by @securemamba"></a></div>
+      <div class="ig-item"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/C5VFOH4AEgG/" data-instgrm-version="14"></blockquote><a class="ig-link" href="https://www.instagram.com/p/C5VFOH4AEgG/" target="_blank" rel="noopener" aria-label="Open Instagram post 3 by @securemamba"></a></div>
+      <div class="ig-item ig-wide"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CtVJYYIOavZ/" data-instgrm-version="14"></blockquote><a class="ig-link" href="https://www.instagram.com/p/CtVJYYIOavZ/" target="_blank" rel="noopener" aria-label="Open Instagram post 4 by @securemamba"></a></div>
     </div>
+    <script async src="https://www.instagram.com/embed.js"></script>
   </div>
 </section>
 
@@ -1280,20 +1217,6 @@ h3{font-size:17px;font-weight:700}
   </div>
 </section>
 
-<!-- CTA band -->
-<section class="cta-band">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Let’s protect what matters most</span>
-      <h2>Ready when you need us.</h2>
-      <p>Your people. Your property. Your peace of mind.</p>
-    </div>
-    <div class="actions">
-      <a href="#quote" class="btn btn-red">Request a Quote ↗</a>
-      <a href="tel:6723379111" class="btn btn-outline">Call 24/7 ↗</a>
-    </div>
-  </div>
-</section>
 </main>
 
 <!-- Footer -->
@@ -1435,6 +1358,42 @@ h3{font-size:17px;font-weight:700}
     document.querySelectorAll('.cov-panel').forEach(p => { const on = p.id === tab.getAttribute('aria-controls'); p.classList.toggle('is-active', on); p.hidden = !on; });
     document.querySelectorAll('.cov-ring').forEach(r => r.classList.toggle('is-active', r.dataset.ring === tab.dataset.ring));
   }));
+</script>
+<script>
+(function(){
+  var el=document.getElementById('heroRot');if(!el)return;
+  var msgs=['24/7 Emergency & Wildfire Response','Event Security — 150+ Officers on Standby','First Nations Community Security','Fire Watch & Construction Security'];
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var i=0;
+  setInterval(function(){
+    el.classList.add('is-out');
+    setTimeout(function(){i=(i+1)%msgs.length;el.textContent=msgs[i];el.classList.remove('is-out');},450);
+  },4000);
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('quoteForm');if(!f)return;
+  var sel=f.querySelector('#service'),note=document.getElementById('emergencyNote'),err=document.getElementById('formError');
+  var EMERG='Emergency: need guards today';
+  sel.addEventListener('change',function(){note.hidden=sel.value!==EMERG;});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;
+    var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
+    d._subject='New quote request: '+d.service;d._template='table';d._captcha='false';
+    var emergency=d.service===EMERG;
+    fetch('https://formsubmit.co/ajax/admin@mambasecurity.pro',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){if(!r.ok)throw new Error('send failed');return r.json();})
+    .then(function(){
+      var ev=emergency?'emergency_quote_submit':'quote_submit';
+      window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,service:d.service});
+      if(typeof window.gtag==='function')window.gtag('event',ev,{service:d.service});
+      setTimeout(function(){location.href='/thank-you/';},300);
+    })
+    .catch(function(){btn.disabled=false;err.hidden=false;});
+  });
+})();
 </script>
 <script>document.querySelectorAll('.has-dd').forEach(dd=>{const t=dd.querySelector('.dd-toggle');t.addEventListener('click',e=>{if(matchMedia('(max-width:860px)').matches){e.preventDefault();const o=dd.classList.toggle('open');t.setAttribute('aria-expanded',o)}});dd.querySelectorAll('.dd-grid a').forEach(a=>a.addEventListener('click',()=>dd.classList.remove('open')))});</script>
 <a class="wa-float" href="https://wa.me/16723379111" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
