@@ -429,13 +429,12 @@ h3{font-size:17px;font-weight:700}
 .cov-tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .cov-panel p{margin-top:8px;color:var(--muted);max-width:480px}
 .cov-cities{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;margin-top:24px}
-.cov-cities li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.cov-cities li{position:relative;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.cov-cities li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.cov-cities li:hover::after,.cov-cities li:focus-within::after{transform:scaleX(1)}
 .cov-cities a{flex:1;display:flex;align-items:center;gap:10px;padding:12px 0;font-size:14px;font-weight:500;color:var(--ink);transition:color .2s,padding .2s}
-.cov-cities a::before{content:"";width:6px;height:6px;border:1.5px solid var(--red);transform:rotate(45deg);flex:none;transition:background .2s}
-.cov-cities a:hover{color:var(--red);padding-left:4px}
-.cov-cities a:hover::before{background:var(--red)}
+.cov-cities a:hover{color:var(--red)}
 .cov-cities .is-hq a{font-weight:700}
-.cov-cities .is-hq a::before{background:var(--red)}
 .cov-cities em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--red);padding:2px 6px;border-radius:2px}
 .cov-foot{margin-top:auto;padding-top:32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 @media (max-width:1024px){
@@ -466,7 +465,7 @@ h3{font-size:17px;font-weight:700}
 @media (max-width:360px){
   .cov-cities{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.cov-sweep,.cov-core i,.cov-panel.is-active{animation:none}}
+@media (prefers-reduced-motion:reduce){.cov-sweep,.cov-core i,.cov-panel.is-active{animation:none}.cov-cities li::after{transition:none}}
 
 /* ---------- Resources ---------- */
 .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
